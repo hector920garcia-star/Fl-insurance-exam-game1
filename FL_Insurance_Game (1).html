@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FL Insurance">
+<meta name="theme-color" content="#0a0a1a">
+<title>FL Insurance Agent</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:root{
+  --bg:#0a0a1a;--s1:#12122a;--s2:#1a1a3a;--card:#1e2050;
+  --blue:#4a9eff;--green:#2ecc71;--red:#e74c3c;--gold:#f1c40f;
+  --purple:#a855f7;--teal:#1abc9c;--pink:#ec4899;--orange:#f97316;
+  --t1:#f0f0ff;--t2:#9090b8;--t3:#505078;
+}
+html,body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+button{font-family:inherit;border:none;cursor:pointer;outline:none;-webkit-appearance:none;background:none}
+.page{display:none;min-height:100vh;padding-bottom:40px}
+.page.on{display:block}
+/* STARS */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle linear infinite}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
+/* HOME */
+.home-hero{background:linear-gradient(180deg,#06061e 0%,#0a0a1a 100%);padding:60px 20px 28px;text-align:center;position:relative;z-index:1}
+.rocket{font-size:70px;display:block;animation:rocketsway 3s ease-in-out infinite}
+@keyframes rocketsway{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+.app-title{font-size:28px;font-weight:900;color:#fff;letter-spacing:-1px;margin-top:10px}
+.app-sub{font-size:14px;color:var(--t2);margin-top:6px;font-weight:600}
+.crew{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.astro{font-size:34px;animation:float 2s ease-in-out infinite;display:inline-block}
+.astro:nth-child(2){animation-delay:.3s}.astro:nth-child(3){animation-delay:.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* STATS */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 16px 0;position:relative;z-index:1}
+.stat-box{background:var(--s1);border-radius:14px;padding:14px 8px;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.stat-val{font-size:26px;font-weight:900;color:var(--blue)}
+.stat-lbl{font-size:10px;color:var(--t2);margin-top:3px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+/* LEVEL */
+.lv-wrap{margin:12px 16px 0;background:var(--s1);border-radius:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.08);position:relative;z-index:1}
+.lv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.lv-name{font-size:15px;font-weight:800}
+.lv-chip{font-size:12px;font-weight:900;padding:4px 12px;border-radius:20px}
+.lv-bar{height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.lv-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.lv-sub{font-size:11px;color:var(--t2);margin-top:5px;font-weight:700}
+/* TOPICS */
+.sec-hdr{font-size:11px;font-weight:900;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;padding:20px 16px 10px;position:relative;z-index:1}
+.topic-card{display:flex;align-items:center;gap:12px;background:var(--s1);border-radius:16px;margin:0 16px 10px;padding:14px;border:1px solid rgba(255,255,255,.07);cursor:pointer;position:relative;z-index:1;-webkit-user-select:none;user-select:none}
+.topic-card:active{opacity:.75;transform:scale(.97)}
+.t-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.t-info{flex:1;min-width:0}
+.t-name{font-size:15px;font-weight:800}
+.t-cnt{font-size:12px;color:var(--t2);margin-top:1px;font-weight:600}
+.t-progress{display:flex;align-items:center;gap:8px;margin-top:7px}
+.t-bar{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.t-fill{height:100%;border-radius:3px}
+.t-pct{font-size:11px;color:var(--t2);min-width:28px;text-align:right;font-weight:800}
+.t-badge{font-size:11px;font-weight:900;padding:3px 9px;border-radius:20px;flex-shrink:0}
+/* BUTTONS */
+.btn-main{display:block;width:calc(100%-32px);margin:8px 16px;background:var(--blue);color:#fff;border-radius:16px;padding:18px;font-size:17px;font-weight:900;text-align:center;cursor:pointer;position:relative;z-index:1}
+.btn-main:active{opacity:.8;transform:scale(.97)}
+.btn-ghost{display:block;width:calc(100%-32px);margin:8px 16px;background:rgba(255,255,255,.07);color:var(--t2);border-radius:16px;padding:16px;font-size:15px;font-weight:800;text-align:center;border:1.5px solid rgba(255,255,255,.12);cursor:pointer;position:relative;z-index:1}
+.btn-ghost:active{background:var(--s2)}
+.back-btn{display:flex;align-items:center;gap:6px;color:var(--t2);font-size:15px;font-weight:800;padding:20px 16px 0;cursor:pointer}
+.back-btn:active{color:var(--t1)}
+/* DIFF */
+.diff-hdr{padding:16px 16px 18px;position:relative;z-index:1}
+.diff-tag{display:inline-flex;align-items:center;gap:8px;background:var(--s1);border-radius:30px;padding:8px 16px;font-size:14px;font-weight:800;border:1px solid rgba(255,255,255,.1);margin-bottom:16px}
+.diff-hdr h2{font-size:26px;font-weight:900;margin-bottom:4px}
+.diff-hdr p{font-size:14px;color:var(--t2);font-weight:600}
+.diff-card{border-radius:20px;padding:18px 16px;margin:0 16px 14px;cursor:pointer;border:2px solid transparent;position:relative;z-index:1;-webkit-user-select:none;user-select:none}
+.diff-card:active{transform:scale(.97)}
+.diff-card.easy{background:rgba(46,204,113,.1);border-color:rgba(46,204,113,.3)}
+.diff-card.med{background:rgba(241,196,15,.1);border-color:rgba(241,196,15,.3)}
+.diff-card.hard{background:rgba(231,76,60,.1);border-color:rgba(231,76,60,.3)}
+.d-title{font-size:20px;font-weight:900;margin-bottom:6px}
+.easy .d-title{color:#2ecc71}.med .d-title{color:#f1c40f}.hard .d-title{color:#e74c3c}
+.d-desc{font-size:13px;color:var(--t2);margin-bottom:12px;line-height:1.5;font-weight:600}
+.d-feat{font-size:13px;color:var(--t1);margin-bottom:6px;font-weight:700}
+/* GAME */
+.game-wrap{padding:16px 14px 20px;max-width:480px;margin:0 auto;position:relative;z-index:1;padding-top:calc(env(safe-area-inset-top) + 16px)}
+.gnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.g-quit-btn{background:rgba(255,255,255,.1);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;color:var(--t2);flex-shrink:0}
+.g-quit-btn:active{background:var(--s2)}
+.g-topic-lbl{font-size:12px;font-weight:800;background:rgba(255,255,255,.1);border-radius:20px;padding:7px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center}
+.g-lives-row{display:flex;gap:3px;align-items:center;flex-shrink:0}
+.heart{font-size:17px;transition:all .3s}
+.heart.gone{opacity:.12;filter:grayscale(1)}
+.diff-ribbon{text-align:center;margin-bottom:10px}
+.d-pill{font-size:11px;font-weight:900;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;display:inline-block}
+.d-pill.easy{background:rgba(46,204,113,.2);color:#2ecc71}
+.d-pill.med{background:rgba(241,196,15,.2);color:#f1c40f}
+.d-pill.hard{background:rgba(231,76,60,.2);color:#e74c3c}
+/* HUD */
+.g-hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.g-hbox{background:var(--s1);border-radius:12px;padding:10px 6px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.g-hval{font-size:20px;font-weight:900}
+.g-hlbl{font-size:10px;color:var(--t2);margin-top:2px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.timer-urg{animation:urg .4s infinite alternate}
+@keyframes urg{from{color:var(--red)}to{color:rgba(231,76,60,.3)}}
+/* QUESTION */
+.q-card{background:var(--card);border-radius:18px;padding:18px 16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.09);position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink))}
+.q-num{font-size:10px;font-weight:900;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.q-txt{font-size:16px;line-height:1.65;font-weight:800;color:#fff}
+/* HINTS */
+.hints-row{display:flex;gap:8px;margin-bottom:10px}
+.h-btn{flex:1;background:rgba(241,196,15,.12);border:1px solid rgba(241,196,15,.3);color:var(--gold);border-radius:12px;padding:10px 4px;font-size:12px;font-weight:900;cursor:pointer}
+.h-btn:active{background:rgba(241,196,113,.25)}
+.h-btn:disabled{opacity:.2;cursor:default}
+.no-hint-msg{text-align:center;font-size:12px;color:var(--t3);padding:4px 0 8px;font-weight:700}
+.hint-box{background:rgba(241,196,15,.1);border:1px solid rgba(241,196,15,.25);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13px;color:var(--gold);line-height:1.55;display:none;font-weight:700}
+.hint-box.on{display:block}
+/* ANSWERS */
+.answers{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.ans-btn{background:var(--s1);border:2px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 14px;font-size:15px;color:var(--t1);text-align:left;font-weight:700;line-height:1.45;width:100%;cursor:pointer;transition:border-color .12s,background .12s;-webkit-user-select:none;user-select:none}
+.ans-btn:active:not(.locked){background:var(--s2);transform:scale(.98)}
+.ans-btn.correct{background:rgba(46,204,113,.2)!important;border-color:var(--green)!important;color:#90ffb8}
+.ans-btn.wrong{background:rgba(231,76,60,.2)!important;border-color:var(--red)!important;color:#ffaaaa}
+.ans-btn.showRight{background:rgba(46,204,113,.1)!important;border-color:rgba(46,204,113,.4)!important}
+.ans-btn.locked{cursor:default}
+/* RESULT */
+.result-panel{border-radius:18px;padding:16px;margin-bottom:12px;display:none;border:2px solid transparent}
+.result-panel.ok{display:block;background:rgba(46,204,113,.1);border-color:rgba(46,204,113,.3)}
+.result-panel.no{display:block;background:rgba(231,76,60,.1);border-color:rgba(231,76,60,.3)}
+.rp-status{font-size:17px;font-weight:900;margin-bottom:10px}
+.ok .rp-status{color:#90ffb8}.no .rp-status{color:#ffaaaa}
+.rp-lbl{font-size:10px;font-weight:900;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.rp-why{font-size:14px;color:var(--t1);line-height:1.65;margin-bottom:10px;font-weight:600}
+.kw-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.kw{font-size:12px;font-weight:800;padding:5px 11px;border-radius:20px;background:rgba(74,158,255,.15);color:#90c8ff;border:1px solid rgba(74,158,255,.3)}
+.rp-trick{font-size:13px;color:var(--gold);line-height:1.55;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-weight:700}
+.next-btn{display:none;background:var(--blue);color:#fff;border-radius:16px;padding:18px;font-size:17px;font-weight:900;width:100%;margin-bottom:10px;cursor:pointer}
+.next-btn.on{display:block}
+.next-btn:active{opacity:.83;transform:scale(.98)}
+/* XP POP */
+.xp-pop{position:fixed;font-size:28px;font-weight:900;color:var(--gold);pointer-events:none;z-index:9999;animation:xpup 1.2s forwards;text-shadow:0 0 20px rgba(241,196,15,.7)}
+@keyframes xpup{0%{opacity:1;transform:translateY(0) translateX(-50%) scale(1)}100%{opacity:0;transform:translateY(-90px) translateX(-50%) scale(1.4)}}
+/* QUIT MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;padding:24px}
+.modal-bg.on{display:flex}
+.modal-box{background:var(--s2);border-radius:22px;padding:28px 20px;text-align:center;width:100%;max-width:340px;border:1px solid rgba(255,255,255,.12)}
+.modal-box h3{font-size:22px;font-weight:900;margin-bottom:8px}
+.modal-box p{font-size:14px;color:var(--t2);margin-bottom:24px;line-height:1.5;font-weight:600}
+.modal-yes{display:block;width:100%;background:var(--red);color:#fff;border-radius:14px;padding:16px;font-size:16px;font-weight:900;margin-bottom:10px;cursor:pointer}
+.modal-no{display:block;width:100%;background:rgba(255,255,255,.08);color:var(--t2);border-radius:14px;padding:14px;font-size:15px;font-weight:800;border:1.5px solid rgba(255,255,255,.12);cursor:pointer}
+/* RESULTS */
+.res-hero{text-align:center;padding:60px 16px 24px;background:linear-gradient(180deg,#06061e,#0a0a1a);position:relative;z-index:1}
+.res-ico{font-size:72px;display:block;margin-bottom:14px;animation:pop .6s ease}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.res-grade{font-size:52px;font-weight:900;margin-bottom:4px}
+.res-msg{font-size:15px;color:var(--t2);font-weight:600}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 16px;position:relative;z-index:1}
+.res-box{background:var(--s1);border-radius:14px;padding:16px;text-align:center;border:1px solid rgba(255,255,255,.07)}
+.res-num{font-size:30px;font-weight:900}
+.res-lbl{font-size:11px;color:var(--t2);margin-top:3px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.new-achs{background:var(--s1);border-radius:16px;margin:0 16px 16px;padding:16px;display:none;border:1px solid rgba(241,196,15,.2);position:relative;z-index:1}
+.na-hdr{font-size:14px;font-weight:900;color:var(--gold);margin-bottom:12px}
+.ach-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.ach-row:last-child{border-bottom:none}
+.ach-ico{font-size:26px;flex-shrink:0}
+.ach-nm{font-size:13px;font-weight:900}
+.ach-dc{font-size:11px;color:var(--t2);margin-top:1px;font-weight:600}
+.res-btns{padding:0 16px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.btn-replay{background:var(--blue);color:#fff;border-radius:16px;padding:18px;font-size:17px;font-weight:900;width:100%;cursor:pointer}
+.btn-replay:active{opacity:.85}
+.btn-home{background:rgba(255,255,255,.07);color:var(--t2);border-radius:16px;padding:16px;font-size:15px;font-weight:800;width:100%;border:1.5px solid rgba(255,255,255,.1);cursor:pointer}
+/* ACHIEVEMENTS */
+.achs-hdr{display:flex;align-items:center;gap:12px;padding:60px 16px 18px;position:relative;z-index:1}
+.achs-hdr h2{font-size:22px;font-weight:900}
+.ach-card{background:var(--s1);border-radius:16px;margin:0 16px 10px;padding:14px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.07);position:relative;z-index:1}
+.ach-card.got{border-color:rgba(241,196,15,.3);background:rgba(241,196,15,.05)}
+.ach-card.nope{opacity:.28}
+.ach-big{font-size:30px;flex-shrink:0;width:44px;text-align:center}
+.ach-name{font-size:14px;font-weight:900}
+.ach-desc{font-size:12px;color:var(--t2);margin-top:2px;font-weight:600}
+.ach-status{font-size:11px;font-weight:900;margin-top:4px}
+/* CONFETTI */
+.confetti{position:fixed;pointer-events:none;z-index:9998;border-radius:2px;animation:cfetti linear forwards}
+@keyframes cfetti{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<!-- HOME -->
+<div class="page on" id="pg-home">
+  <div class="home-hero">
+    <span class="rocket">🚀</span>
+    <div class="app-title">FL Insurance Agent</div>
+    <div class="app-sub">Study hard. Pass the exam. Get licensed. 🛸</div>
+    <div class="crew"><span class="astro">🧑‍🚀</span><span class="astro">👨‍🚀</span><span class="astro">👩‍🚀</span></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-val" id="h-xp">0</div><div class="stat-lbl">Total XP</div></div>
+    <div class="stat-box"><div class="stat-val" id="h-str">0</div><div class="stat-lbl">Best Streak</div></div>
+    <div class="stat-box"><div class="stat-val" id="h-ach">0</div><div class="stat-lbl">Badges</div></div>
+  </div>
+  <div class="lv-wrap">
+    <div class="lv-top">
+      <div><div class="lv-name" id="lv-name">Rookie Agent</div><div class="lv-sub" id="lv-sub">0 / 200 XP to next rank</div></div>
+      <div class="lv-chip" id="lv-chip">Lv 1</div>
+    </div>
+    <div class="lv-bar"><div class="lv-fill" id="lv-fill" style="width:0%"></div></div>
+  </div>
+  <div class="sec-hdr">Mission Select — Choose a Topic</div>
+  <div id="topic-list"></div>
+  <button class="btn-main" onclick="pickDiff('mixed')">⚡ Mixed Mission — All 162 Questions</button>
+  <button class="btn-ghost" onclick="show('pg-achs')">🏅 Achievements</button>
+</div>
+
+<!-- DIFFICULTY -->
+<div class="page" id="pg-diff">
+  <button class="back-btn" onclick="show('pg-home')">← Back to Base</button>
+  <div class="diff-hdr">
+    <div id="diff-tag" class="diff-tag" style="margin-top:6px"></div>
+    <h2>Choose Difficulty</h2>
+    <p>How intense is your training?</p>
+  </div>
+  <div class="diff-card easy" onclick="beginGame('easy')">
+    <div class="d-title">😊 Cadet — Easy</div>
+    <div class="d-desc">Perfect for beginners. Learn everything without pressure.</div>
+    <div class="d-feat">♾️ Unlimited lives — you cannot lose</div>
+    <div class="d-feat">⏱ No timer — take all the time you need</div>
+    <div class="d-feat">💡 Hints available (reduces XP slightly)</div>
+    <div class="d-feat">🧠 Full WHY explanation + memory trick every answer</div>
+    <div class="d-feat">🔑 Keywords highlighted after every question</div>
+  </div>
+  <div class="diff-card med" onclick="beginGame('med')">
+    <div class="d-title">🔥 Agent — Medium</div>
+    <div class="d-desc">Good daily review. Pressure without punishment.</div>
+    <div class="d-feat">❤️❤️❤️❤️❤️ 5 lives</div>
+    <div class="d-feat">⏱ 45 seconds per question</div>
+    <div class="d-feat">💡 Hints available</div>
+    <div class="d-feat">🧠 Full explanation + memory tricks</div>
+  </div>
+  <div class="diff-card hard" onclick="beginGame('hard')">
+    <div class="d-title">💀 Elite — Hard Mode</div>
+    <div class="d-desc">Real exam simulation. No safety net. 2x XP reward.</div>
+    <div class="d-feat">❤️❤️❤️ Only 3 lives</div>
+    <div class="d-feat">⏱ 30 seconds per question</div>
+    <div class="d-feat">🚫 No hints allowed</div>
+    <div class="d-feat">💥 Double XP for every correct answer</div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="page" id="pg-game">
+  <div class="game-wrap">
+    <div class="gnav">
+      <button class="g-quit-btn" onclick="askQuit()">✕ Quit</button>
+      <div class="g-topic-lbl" id="g-topic-lbl">Topic</div>
+      <div class="g-lives-row" id="g-lives-row"></div>
+    </div>
+    <div class="diff-ribbon"><span class="d-pill" id="g-diff-pill">Easy</span></div>
+    <div class="g-hud">
+      <div class="g-hbox"><div class="g-hval" id="g-score" style="color:var(--blue)">0</div><div class="g-hlbl">Score</div></div>
+      <div class="g-hbox"><div class="g-hval" id="g-streak" style="color:var(--gold)">0</div><div class="g-hlbl">Streak</div></div>
+      <div class="g-hbox"><div class="g-hval" id="g-timer" style="color:var(--teal)">—</div><div class="g-hlbl">Seconds</div></div>
+    </div>
+    <div class="q-card">
+      <div class="q-num" id="g-qnum">Question 1 of 10</div>
+      <div class="q-txt" id="g-qtxt">Loading...</div>
+    </div>
+    <div id="g-hints-area"></div>
+    <div class="hint-box" id="g-hint-box"></div>
+    <div class="answers" id="g-answers"></div>
+    <div class="result-panel" id="g-result"></div>
+    <button class="next-btn" id="g-next" onclick="nextQ()">Next Question →</button>
+  </div>
+  <div class="modal-bg" id="quit-modal">
+    <div class="modal-box">
+      <h3>🚪 Quit Mission?</h3>
+      <p>Progress this round will not be saved. Your total XP is safe.</p>
+      <button class="modal-yes" onclick="doQuit()">Yes, quit</button>
+      <button class="modal-no" onclick="closeQuit()">Keep going!</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="page" id="pg-results">
+  <div class="res-hero">
+    <span class="res-ico" id="r-ico">🎉</span>
+    <div class="res-grade" id="r-grade">A</div>
+    <div class="res-msg" id="r-msg">Mission Complete!</div>
+  </div>
+  <div class="res-grid">
+    <div class="res-box"><div class="res-num" id="r-xp" style="color:var(--blue)">0</div><div class="res-lbl">XP Earned</div></div>
+    <div class="res-box"><div class="res-num" id="r-cor" style="color:var(--green)">0/0</div><div class="res-lbl">Correct</div></div>
+    <div class="res-box"><div class="res-num" id="r-str" style="color:var(--gold)">0</div><div class="res-lbl">Best Streak</div></div>
+    <div class="res-box"><div class="res-num" id="r-acc" style="color:var(--purple)">0%</div><div class="res-lbl">Accuracy</div></div>
+  </div>
+  <div class="new-achs" id="r-new-achs"><div class="na-hdr">🏅 New Badges Earned!</div><div id="r-achs-list"></div></div>
+  <div class="res-btns">
+    <button class="btn-replay" onclick="replayGame()">🔄 Play Again</button>
+    <button class="btn-home" onclick="show('pg-home')">🏠 Back to Base</button>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div class="page" id="pg-achs">
+  <div class="achs-hdr">
+    <button class="back-btn" onclick="show('pg-home')" style="padding:0">← Back</button>
+    <h2>🏅 Achievements</h2>
+  </div>
+  <div id="achs-list"></div>
+</div>
+
+<script>
+const Q=[
+{cat:'life',q:'Who has the authority to name the beneficiary under a life insurance policy?',opts:['The owner','The underwriter','The beneficiary','The agent'],a:0,h1:'Think: who OWNS the policy controls EVERYTHING.',why:'The policy OWNER has full control — they can name or change the beneficiary, take loans, surrender, or assign it. The agent just sells. The underwriter just approves.',trick:'OWN job → OWN policy. The OWNER decides everything.'},
+{cat:'life',q:'What is Florida\'s definition of life insurance replacement?',opts:['Reinstating a lapsed policy','A new policy is bought and an old policy is terminated','Group life converted to individual','Increasing coverage on existing policy'],a:1,h1:'NEW policy IN, OLD policy OUT.',why:'Replacement = NEW policy bought AND existing policy lapses/surrendered/terminated. Florida has strict replacement rules because agents can churn policies just for commissions.',trick:'Replace = SWAP. New one in, old one out. Reinstatement and conversion are NOT replacement.'},
+{cat:'life',q:'Which nonforfeiture option provides the FULL face amount for the longest possible time?',opts:['Cash surrender value','Reduced paid-up','Extended term','Paid-up additions'],a:2,h1:'EXTENDED = full amount kept as long as possible.',why:'Extended term uses cash value to buy TERM at FULL original face amount. Runs until cash value runs out. Reduced paid-up keeps coverage FOREVER but at a SMALLER amount.',trick:'Extended = FULL amount for LIMITED time. Reduced paid-up = SMALLER amount FOREVER.'},
+{cat:'life',q:'What is the maximum backdating period allowed for a life insurance policy in Florida?',opts:['3 months','6 months','12 months','24 months'],a:1,h1:'Half a year — 6 months maximum.',why:'Backdating uses an earlier date to lock in a younger age = lower premium. Florida allows up to 6 months before the application date.',trick:'6 months = half a year. Go BACK to when you were younger = cheaper rate.'},
+{cat:'life',q:'After how many years can the insurer NOT contest a life insurance policy?',opts:['1 year','2 years','3 years','5 years'],a:1,h1:'Two years — then the policy is locked in (except fraud).',why:'Incontestable clause: after 2 years, insurer CANNOT cancel based on application misstatements. EXCEPTION: fraud can be challenged ANY time.',trick:'2 years = safe zone. After that, cannot contest. BUT fraud is NEVER safe.'},
+{cat:'life',q:'Double indemnity benefits are triggered by death caused by:',opts:['Natural causes','Illness','Accident','Old age'],a:2,h1:'DOUBLE the money — only for unexpected ACCIDENT.',why:'Accidental Death Benefit rider pays DOUBLE the face amount if insured dies in an ACCIDENT. Natural causes and illness get standard benefit only.',trick:'Double = Accident only. Natural or illness = just the regular amount.'},
+{cat:'life',q:'Nonforfeiture options include all of the following EXCEPT:',opts:['Cash surrender value','Extended term','Reduced paid-up','Life income annuity'],a:3,h1:'Life income annuity is a SETTLEMENT option, NOT nonforfeiture.',why:'Three nonforfeiture options: Cash Surrender, Extended Term, Reduced Paid-Up. Life income annuity is a SETTLEMENT option — how the death benefit is paid out.',trick:'Nonforfeiture = 3 options exactly. Life income annuity = about RECEIVING money, not forfeiting.'},
+{cat:'life',q:'A survivorship life policy pays the death benefit when?',opts:['Upon the first death','Upon either death','Upon the last survivor\'s death','Upon retirement'],a:2,h1:'BOTH must die — SECOND death triggers the payout.',why:'Survivorship (second-to-die) insures TWO people and pays when LAST survivor dies. Used for estate planning since estate taxes are due after both spouses die.',trick:'Survivor = still living. Pays when NO MORE survivors — the LAST one dies.'},
+{cat:'life',q:'What is the tax treatment of life insurance death proceeds received by a beneficiary?',opts:['Fully taxable as ordinary income','Subject to capital gains tax','Generally received income tax-free','Taxed at the estate tax rate'],a:2,h1:'Life insurance death benefits — TAX FREE. Best tax deal in America.',why:'Under IRC Section 101(a), life insurance death benefits are generally received INCOME TAX FREE. Estate taxes may still apply for large estates, but income tax equals zero.',trick:'Dead = tax free. Government does not tax death benefits. That is the BIG selling point.'},
+{cat:'life',q:'What does an accelerated death benefit provide?',opts:['Higher premiums for smokers','Living benefits for a terminally ill insured','Double the face amount','Cash surrender value'],a:1,h1:'Still ALIVE when you get this — pays while LIVING.',why:'Accelerated death benefit (living benefit) allows a TERMINALLY ILL insured to receive a portion of the death benefit while still alive — for medical bills, hospice, final wishes.',trick:'ACCELERATED = early. Get the death benefit early because you are about to die.'},
+{cat:'life',q:'If an insured dies AFTER a term life insurance policy has expired, the insurer pays:',opts:['The full face amount','A reduced benefit','Return of all premiums','Nothing'],a:3,h1:'Term = temporary. After it expires, ZERO coverage.',why:'Term insurance is pure protection for a specific TIME PERIOD. Once it ends, coverage ends. Die after expiration? Insurer owes nothing.',trick:'Term = temporary. Like a parking meter that expired — no more coverage.'},
+{cat:'life',q:'A conditional receipt provides coverage starting when?',opts:['On the application date regardless','If the applicant qualifies for the policy as applied for','Automatically after 30 days','Only after first premium clears'],a:1,h1:'CONDITIONAL = coverage ONLY IF you would have qualified.',why:'Conditional receipt gives temporary coverage from APPLICATION DATE, but ONLY if applicant meets all underwriting requirements as applied for.',trick:'Conditional = there is a CONDITION. Coverage IF you qualify. No approval = no coverage.'},
+{cat:'life',q:'What is the purpose of the suicide clause in life insurance?',opts:['Permanently excludes all suicides','Excludes suicide only for first 1-2 years','Doubles the benefit if death is by suicide','Has no effect on benefits'],a:1,h1:'TIME-LIMITED exclusion — only the first 1-2 years.',why:'Suicide clause: first 1-2 years = only return premiums paid, no death benefit. After 2 years = covered like any other cause of death.',trick:'2 year rule: die by suicide in year 1-2 = get premiums back only. After year 2, covered.'},
+{cat:'life',q:'A limited-pay whole life policy means:',opts:['Coverage ends when premiums stop','Premiums are paid for a limited period but coverage lasts for life','There is no cash value','The death benefit decreases'],a:1,h1:'Pay for SHORT time but coverage lasts WHOLE LIFE.',why:'Limited-pay whole life: pay premiums for a defined period (20 years, age 65) but coverage NEVER expires — lasts whole life.',trick:'Limited PAY = limited payment period. Like paying off a car in 5 years but keeping it forever.'},
+{cat:'life',q:'The primary purpose of backdating a life insurance policy is to:',opts:['Avoid a medical examination','Secure a lower premium by using a younger age','Extend the coverage period','Waive the contestability period'],a:1,h1:'Younger age = LOWER premium. The ONLY reason to backdate.',why:'Premiums go UP with age. Backdating to before last birthday uses YOUNGER age for rating = LOWER annual premium. Florida allows up to 6 months.',trick:'Back = go back in time. Younger = cheaper rate. ONLY reason to backdate.'},
+{cat:'life',q:'Under the misstatement of age provision, if the insured\'s age was wrong, the insurer will:',opts:['Cancel the policy','Pay the full stated death benefit','Adjust the death benefit to what the premium would have purchased at the correct age','Refund all premiums with interest'],a:2,h1:'Insurer ADJUSTS — does NOT cancel.',why:'Wrong age = insurer recalculates what the premium WOULD HAVE BOUGHT at the correct age and pays that adjusted amount. Fair correction, not cancellation.',trick:'Wrong age = adjust the benefit, not cancel. Price correction, not termination.'},
+{cat:'life',q:'Credit life insurance is designed to pay off:',opts:['Medical bills','Funeral expenses','The insured\'s outstanding loan balance','Estate taxes'],a:2,h1:'Credit = the LOAN. Credit life pays off what you BORROWED.',why:'Credit life insurance is tied to specific debt. If borrower dies, policy pays remaining loan balance. The creditor (bank) is usually the beneficiary.',trick:'Credit = debt. Credit life pays the DEBT. Bank is the beneficiary, not your family.'},
+{cat:'life',q:'The reinstatement provision gives the policyowner the right to:',opts:['Get a new policy at old rates','Restore a lapsed policy by proving insurability and paying back premiums with interest','Reduce the face amount','Change the beneficiary after the insured dies'],a:1,h1:'RE-INSTATE = bring the dead policy BACK to life.',why:'Reinstatement brings back a lapsed policy. Must: prove still insurable, pay ALL overdue premiums WITH interest, do it within the specified period (usually 3-5 years).',trick:'Reinstate = wake up a dead policy. Prove healthy + pay what you missed with interest.'},
+{cat:'life',q:'Universal life insurance is best described as:',opts:['A term policy with return of premium','Flexible premium permanent life insurance with a separate savings element','A group life insurance product','A variable policy investing in the stock market'],a:1,h1:'Key word: FLEXIBLE — you control the premiums.',why:'Universal life has TWO parts: protection (term) and savings (cash value earning interest). FLEXIBLE = you can change premiums and death benefit within limits.',trick:'Universal = flexible. Adjust premiums and benefits. Split into protection plus savings.'},
+{cat:'life',q:'To sell variable life insurance in Florida, an agent needs:',opts:['Only a P&C license','Both a life insurance license AND FINRA securities registration','Only an LTC certification','A surplus lines license'],a:1,h1:'Variable = INVESTMENTS = needs a SECURITIES license too.',why:'Variable life invests in SEPARATE ACCOUNTS (like mutual funds). Cash value can go UP or DOWN. Need BOTH life insurance license AND FINRA registration.',trick:'Variable = two licenses. One for insurance, one for investments.'},
+{cat:'life',q:'Third-party ownership of a life insurance policy means:',opts:['Three people own one-third each','The policyowner and the insured are two different people','The insurance company is the third party','A trust automatically becomes owner at death'],a:1,h1:'The OWNER and INSURED are different people.',why:'Third-party ownership: someone other than the insured OWNS the policy. Examples: business owning policy on employee, parent owning on child.',trick:'Third party = a third PERSON. Owner and insured are TWO different people.'},
+{cat:'life',q:'An irrevocable beneficiary designation means:',opts:['Beneficiary automatically receives proceeds','Cannot be changed without the beneficiary\'s written consent','Chosen by the state if no family','All benefits must go to a corporation'],a:1,h1:'IRREVOCABLE = cannot be revoked. Beneficiary has RIGHTS.',why:'Irrevocable beneficiary: policyowner CANNOT change them or make certain policy changes WITHOUT that beneficiary\'s written permission. Common in divorce settlements.',trick:'IRRevocable = I Refuse to Revoke it. Beneficiary has locked-in right.'},
+{cat:'life',q:'What makes an insurance contract aleatory?',opts:['Both parties always receive equal value','The exchange of values is unequal and depends on an uncertain future event','The contract is state regulated','Requires a notarized signature'],a:1,h1:'Aleatory = UNEQUAL exchange based on CHANCE.',why:'Aleatory = values exchanged are unequal and depend on chance. Pay $50/month for 30 years and collect nothing, OR pay one premium and die next day collecting $500,000.',trick:'Aleatory sounds like LOTTERY. Pay a little, maybe win a lot — or nothing. Based on chance.'},
+{cat:'life',q:'Insurance is a contract of adhesion because:',opts:['Both parties negotiate every term','The insurer writes the policy and the applicant can only accept or reject it','The government writes all insurance policies','The agent customizes the contract for each buyer'],a:1,h1:'ADHESION = take it or leave it. No negotiating.',why:'Contract of adhesion: written by ONE party (insurer) and the other party can ONLY accept or reject. Ambiguous language is interpreted in FAVOR of the insured.',trick:'Adhesion = STUCK to it. Whatever the company wrote, you are stuck with it. BUT ambiguity goes in your favor.'},
+{cat:'life',q:'A key person life insurance policy is owned by:',opts:['The key employee personally','The business or employer','The employee\'s immediate family','The state insurance guarantee fund'],a:1,h1:'The BUSINESS owns it, pays for it, and collects.',why:'Key person insurance protects BUSINESS from financial loss if a critical employee dies. COMPANY owns the policy, pays premiums, and is the beneficiary.',trick:'KEY PERSON but the COMPANY holds the key. Business owns it, pays it, collects it.'},
+{cat:'life',q:'The primary purpose of a buy-sell agreement funded by life insurance is to:',opts:['Provide health benefits to all employees','Fund the purchase of a deceased partner\'s business interest from their heirs','Replace the income of a disabled key employee','Pay off the business mortgage if an owner dies'],a:1,h1:'One partner dies, others BUY their share using life insurance money.',why:'Buy-sell agreement: when an owner dies, surviving owners BUY that person\'s interest from heirs at a pre-agreed price. Life insurance provides the CASH to do it.',trick:'BUY-SELL = one dies, others BUY their share. Life insurance is the checkbook that makes it happen.'},
+{cat:'life',q:'An insurance contract is described as unilateral because:',opts:['Both parties make legally binding promises','Only the insurance company makes a legally enforceable promise','The insured must sue to enforce it','The state is always a party to the contract'],a:1,h1:'UNI = ONE. Only ONE party (insurer) makes a binding promise.',why:'Unilateral = only ONE party legally bound to perform. INSURER promises to pay claims. Insured just pays premiums — can stop anytime (policy just lapses).',trick:'Uni = ONE. The insurance company is bound. You can stop paying anytime.'},
+{cat:'life',q:'What is the primary purpose of the free-look period on a life insurance policy?',opts:['To allow the insurer to investigate the insured\'s health','To allow the policyowner to review and return the policy for a full refund','To give the agent time to correct application errors','To set the effective date of coverage'],a:1,h1:'10 days to READ it. If you don\'t like it, full refund.',why:'Free-look period (usually 10 days from delivery) gives the policyowner the right to return the policy for a FULL REFUND of any premiums paid. No questions asked.',trick:'Free LOOK = you look at it AFTER you get it. Not happy? Return it. Clock starts at DELIVERY.'},
+{cat:'life',q:'What does the incontestable clause NOT protect against?',opts:['Innocent misstatements on the application','Minor errors in the application date','Fraud committed when obtaining the policy','A claim filed two years after issue'],a:2,h1:'Fraud is the ONE exception — incontestable does NOT protect fraud.',why:'Incontestable clause protects innocent misstatements after 2 years. But FRAUD voids the policy at ANY time because fraud makes the contract void from inception.',trick:'Innocent mistake = protected after 2 years. Fraud = NEVER protected. Void forever.'},
+{cat:'life',q:'What is a spendthrift clause designed to protect against?',opts:['Creditors of the insured','Creditors of the beneficiary','Early withdrawal penalties','Premium increases'],a:1,h1:'Protects the BENEFICIARY\'s money from their creditors.',why:'Spendthrift clause prevents the BENEFICIARY\'s creditors from seizing life insurance proceeds. Without it, creditors could legally grab the death benefit.',trick:'Spendthrift protects a spender from their own debts. Shields the beneficiary\'s payout.'},
+{cat:'health',q:'In Florida, monthly-premium health insurance policies must provide a grace period of at least how many days?',opts:['31 days','10 days','14 days','7 days'],a:1,h1:'Do NOT mix with life insurance (31 days). Health monthly = 10 days.',why:'Florida health grace periods: MONTHLY = 10 days, WEEKLY = 7 days. Life insurance is ALWAYS 31 days. Health claims happen frequently so insurer needs to know sooner if coverage is active.',trick:'Health = shorter grace. 10 days monthly, 7 weekly. Life = always 31. Life is generous because death is permanent.'},
+{cat:'health',q:'Which practitioners normally do NOT receive payment from Florida health insurance policies?',opts:['Dentists','Pediatricians','Naturopaths','Optometrists'],a:2,h1:'Naturopaths NOT recognized by Florida for insurance reimbursement.',why:'Florida health insurance covers practitioners licensed under Florida law. Naturopaths are NOT recognized under Florida\'s standard health insurance reimbursement framework.',trick:'If they use plants and nature instead of medicine, Florida insurance does not pay them. Naturopath = NOT paid.'},
+{cat:'health',q:'K made a fraudulent statement on her health insurance application. In the event of a claim, the insurer must pay:',opts:['A figure determined by arbitration','Nothing at all','The entire claim amount','50% of the claim'],a:1,h1:'FRAUD = VOID contract. Like it never existed.',why:'Fraud makes the contract VOID from the beginning. Insurer owes NOTHING. Fraud can be challenged at ANY time — even after the 2-year contestability period.',trick:'Fraud = ZERO. No money, no coverage, no protection. Void = never existed.'},
+{cat:'health',q:'Under an individual disability income policy in Florida, claims must be paid at minimum:',opts:['Weekly','Monthly','Annually','Daily'],a:1,h1:'Disability income replaces your paycheck — pays MONTHLY.',why:'Florida law requires disability income benefits paid at MINIMUM on a MONTHLY basis. Disability income replaces lost wages for monthly bills like rent and utilities.',trick:'Think of disability income as your fake paycheck. Paychecks come monthly. So does disability income.'},
+{cat:'health',q:'Which vision procedure is commonly excluded from standard health insurance?',opts:['Cataract removal surgery','Glaucoma treatment','LASIK corrective surgery','Eye infection treatment'],a:2,h1:'LASIK is ELECTIVE — not medically necessary.',why:'LASIK is cosmetic and elective — not medically necessary for survival. Health insurance covers MEDICAL eye conditions. LASIK = you CHOOSE it.',trick:'LASIK = CHOICE. You want it but do not need it. Insurance pays for NEEDS, not WANTS.'},
+{cat:'health',q:'What does a stop-loss provision in a health insurance policy protect?',opts:['Limits the total amount the insurer will ever pay','Limits the insured\'s total out-of-pocket expenses per year','Prevents the insurer from raising premiums','Stops coverage after a maximum number of claims'],a:1,h1:'STOP-LOSS stops YOUR losses — out-of-pocket STOPS at a limit.',why:'Stop-loss (out-of-pocket maximum) = the most you will EVER pay in a year. Once hit, insurer pays 100% of covered expenses for the rest of the year.',trick:'Stop-LOSS = stops YOUR losses. After you hit the max, you stop losing money.'},
+{cat:'health',q:'A Preferred Provider Organization (PPO) has all of the following characteristics EXCEPT:',opts:['Lower costs when using in-network providers','Option to use out-of-network providers','Contract provides for unlimited services','Negotiated discounted rates with providers'],a:2,h1:'NO insurance policy EVER covers unlimited services. Always have limits.',why:'A PPO has in-network lower cost, out-of-network options, and negotiated rates. What it does NOT have is unlimited services — no insurance plan ever does.',trick:'Nothing in insurance is UNLIMITED. Ever. If an answer says unlimited coverage — it is WRONG.'},
+{cat:'health',q:'Under a health insurance policy, notice of a claim must be given within how many days of a covered loss?',opts:['10 days','20 days','30 days','60 days'],a:1,h1:'20 days — the number 20 for notice of CLAIM.',why:'Florida requires the insured to notify the insurer within 20 days of a covered loss. Note: Notice of claim = 20 days. Proof of loss forms = 15 days. Legal action wait = 60 days.',trick:'20 days = NOTICE. 20 = two zero = to zero in on calling your insurance company.'},
+{cat:'health',q:'The free-look period for a health insurance policy begins on the:',opts:['Date the application was signed','Date the policy was issued by the company','Date the policy was delivered to the policyholder','Date of the first premium payment'],a:2,h1:'Free look starts when you actually GET the policy — DELIVERY date.',why:'The free-look period gives you time to READ and REVIEW the policy. Starts on the date of DELIVERY because that is when you actually receive and can read it.',trick:'Free LOOK = you look at it AFTER you get it. Clock starts at DELIVERY, not when they made it.'},
+{cat:'health',q:'A preexisting condition clause covers conditions that:',opts:['Are genetic or hereditary in nature','Existed before the effective date of the policy','Occurred during the first policy year','Required surgery or hospitalization'],a:1,h1:'PRE = BEFORE. Existed BEFORE the policy started.',why:'Preexisting condition = ANY health condition that existed BEFORE the policy became effective. Insurers exclude these to prevent buying insurance to cover treatment for something already existing.',trick:'PRE = before. Pre-existing = existed before your coverage started.'},
+{cat:'health',q:'Which health insurance provision is optional and NOT required by Florida law?',opts:['Grace period provision','Notice of claim provision','Proof of loss provision','Change of occupation provision'],a:3,h1:'Change of occupation is OPTIONAL — may or may not be included.',why:'Florida mandates required provisions: grace period, entire contract, notice of claim, proof of loss. OPTIONAL provisions include: change of occupation, misstatement of age, other insurance.',trick:'Change of occupation is OPTIONAL because not everyone changes jobs. Required provisions protect every policyholder.'},
+{cat:'health',q:'If the insurer fails to furnish proof of loss forms within 15 days of receiving notice of claim, the insured may:',opts:['Cancel the policy for cause','Submit written proof of loss in any reasonable form','Wait indefinitely with no options','File a formal complaint only with the DFS'],a:1,h1:'Insurer\'s failure does not hurt YOU — you can submit proof ANY way.',why:'Insurer must provide proof of loss forms within 15 days. If they FAIL, insured may submit proof of loss in ANY written form. Insurer cannot deny a claim because they forgot to send forms.',trick:'If insurer forgets to send forms in 15 days, you can write your own proof. Their mistake cannot hurt you.'},
+{cat:'health',q:'Under Florida health insurance law, the insured must wait how many days after proof of loss before taking legal action?',opts:['20 days','30 days','60 days','90 days'],a:2,h1:'60 days — must WAIT before suing. Give insurer time to pay first.',why:'Legal actions provision: must wait at LEAST 60 days after submitting proof of loss before filing a lawsuit. Gives insurer a reasonable chance to review and pay.',trick:'60 days to wait before suing. Two months. Give them time to pay before calling a lawyer.'},
+{cat:'health',q:'In an HMO, capitation is a payment method where:',opts:['The provider is paid for each individual service performed','A fixed amount is paid per enrolled member per month regardless of services used','Payment varies based on the type of diagnosis','The employer pays a set premium to the insurer monthly'],a:1,h1:'Capitation = a fixed fee PER HEAD, per month, no matter what.',why:'Capitation (from Latin for head) = HMO pays each doctor a FIXED AMOUNT per enrolled patient per month — whether that patient uses services or not. Incentivizes keeping patients HEALTHY.',trick:'Capita = per head. One payment per person per month. Same whether you come in 0 or 10 times.'},
+{cat:'health',q:'Which best describes a Preferred Provider Organization (PPO)?',opts:['Requires a primary care physician referral for all specialist visits','No coverage if you use out-of-network providers','Network of providers with discounted fees; out-of-network coverage available at higher cost','Only covers preventive care services'],a:2,h1:'PPO = FREEDOM. Use any doctor, just pay more outside the network.',why:'PPO contracts with network providers at DISCOUNTED rates. Members pay LESS in-network but CAN use out-of-network at HIGHER cost. No referral needed.',trick:'PPO = freedom. Go anywhere. Just costs more outside the network. No asking permission needed.'},
+{cat:'health',q:'An HMO where physicians practice out of a central facility is called a:',opts:['Staff HMO','Group HMO','Network HMO','IPA Model'],a:1,h1:'GROUP of doctors sharing ONE central building = Group HMO.',why:'Group HMO: physicians form a GROUP practice and share a central facility. Staff HMO = doctors are direct employees. IPA = doctors keep private practices.',trick:'Group HMO = group of doctors sharing one building. Many doctors under one roof.'},
+{cat:'health',q:'An individual covered under a Blue Cross Blue Shield plan is referred to as a:',opts:['Policyholder','Insured member','Subscriber','Named beneficiary'],a:2,h1:'BCBS uses the unique term SUBSCRIBER instead of policyholder.',why:'Blue Cross Blue Shield traditionally uses SUBSCRIBER for the person covered. BCBS started as nonprofit service organizations and developed their own terminology.',trick:'BCBS = SUBSCRIBER. Blue Cross Blue SUBSCRIBER.'},
+{cat:'health',q:'HIPAA primarily protects employees regarding health insurance by:',opts:['Setting maximum premium amounts insurers can charge','Ensuring portability of coverage and limiting pre-existing condition exclusions in group plans','Requiring all employers to offer health insurance','Setting penalties for agents who sell unsuitable health plans'],a:1,h1:'HIPAA = PORTABILITY. Carry your coverage credit when you change jobs.',why:'HIPAA ensures when you LEAVE a job, you get credit for prior coverage toward any new group plan\'s pre-existing condition exclusion. Before HIPAA, changing jobs could leave people unprotected.',trick:'HIPAA = PORTABILITY. Like a portable phone you take when you move.'},
+{cat:'health',q:'The coordination of benefits (COB) provision is designed to prevent:',opts:['Underpayment of legitimate medical claims','The insured from collecting more than 100% of actual medical expenses','Premium increases when the insured files too many claims','The insurer from cancelling a policy after a major claim'],a:1,h1:'COB prevents you from making MONEY off being sick with two policies.',why:'COB: two insurers coordinate so total reimbursement does not exceed 100% of bills. Insurance is meant to INDEMNIFY (make whole), not profit.',trick:'COB = Cannot Over Be paid. Two insurances coordinate so you never collect more than actual bills.'},
+{cat:'health',q:'A noncancellable health insurance policy guarantees:',opts:['Only that the policy cannot be cancelled by the insurer','Only that the premiums cannot be increased','Both that the policy cannot be cancelled AND that premiums cannot be increased','That benefits increase automatically each year'],a:2,h1:'NONcancellable = DOUBLE guarantee. Cannot cancel AND cannot raise YOUR premiums.',why:'Noncancellable = GOLD STANDARD: insurer CANNOT cancel AND CANNOT raise the individual\'s premiums for the life of the policy. Guaranteed renewable is weaker.',trick:'NONcancellable = nothing changes. Not cancelled. Not repriced. Frozen in time for YOU.'},
+{cat:'health',q:'A guaranteed renewable health insurance policy allows the insurer to:',opts:['Cancel the policy at any renewal date for any reason','Raise premiums for an individual policyholder specifically','Raise premiums only for an entire class of policyholders','Change the covered benefits each year at renewal'],a:2,h1:'Cannot cancel you. CAN raise rates — but only for the WHOLE CLASS.',why:'Guaranteed renewable: CANNOT cancel but CAN raise premiums. Rate increases must apply to ENTIRE CLASS of policyholders — not just one person.',trick:'Guaranteed renewable = guaranteed to keep it. But rates can go up for everyone in your group.'},
+{cat:'health',q:'Which health insurance provision is NOT required by Florida law?',opts:['Grace period','Reinstatement provision','Legal actions provision','Change of beneficiary provision'],a:3,h1:'Health insurance has no beneficiaries — that is a LIFE insurance concept.',why:'Health insurance pays medical BILLS — no death benefit, no beneficiary designation. Change of beneficiary = LIFE INSURANCE concept.',trick:'Beneficiary = life insurance. Health insurance pays your doctor, not your heirs.'},
+{cat:'health',q:'What may be required at the time of delivery of a health insurance policy?',opts:['A brand new insurance application','Payment of the first premium only','A statement of good health from the insured','A complete physical examination'],a:2,h1:'Time has passed — insurer wants to confirm you are still healthy.',why:'If time has passed between application and delivery, insurer may require a STATEMENT OF GOOD HEALTH at delivery to confirm the risk has not changed.',trick:'Before getting the keys (policy), insurer does a final health check. Like a final walkthrough before buying a house.'},
+{cat:'health',q:'Fee-for-service is a healthcare payment arrangement where:',opts:['Providers receive a flat monthly fee per enrolled patient','Providers are paid a specific amount for each individual service they perform','Providers earn a salary from the insurance company','Payment depends entirely on the patient\'s diagnosis'],a:1,h1:'Each SERVICE = one FEE. Simple. Traditional medicine billing.',why:'Fee-for-service = provider does something, they get paid for that thing. Creates incentive to provide MORE services. Opposite of capitation.',trick:'Fee-for-SERVICE = pay for each service. Like a restaurant — you pay for each dish. Capitation = buffet flat fee.'},
+{cat:'health',q:'Self-insured group health programs may be administered by all of the following EXCEPT:',opts:['A third-party administrator (TPA)','An insurance company acting as administrator','The employer directly','An actuary'],a:3,h1:'Actuaries CALCULATE risk. They do not ADMINISTER plans.',why:'A self-insured group plan can be administered by a TPA, insurance company as administrator, or the employer. An ACTUARY is a math specialist who calculates risks — not a plan administrator.',trick:'Actuary = math person. They calculate, they do not run things.'},
+{cat:'medicare',q:'Medicare Advantage plans are classified as Medicare:',opts:['Part A','Part B','Part C','Part D'],a:2,h1:'A=Hospital, B=Doctors, C=Advantage, D=Drugs.',why:'Medicare Part C is Medicare Advantage. Private insurers provide BOTH Part A and B benefits, often with extras like dental, vision, hearing.',trick:'ABCD: A=Admitted (hospital), B=Between (doctors), C=Choice (private plan), D=Drugs.'},
+{cat:'medicare',q:'The open enrollment window for Medicare Supplement policies at age 65 lasts for:',opts:['30 days after turning 65','3 months before turning 65 only','6 months starting from when Part B begins','12 months from the 65th birthday'],a:2,h1:'6 months of GUARANTEED issue starting when Part B begins at 65.',why:'At 65 and Part B enrollment = 6-month OPEN ENROLLMENT for Medicare Supplement. Insurers MUST sell at standard rates regardless of health.',trick:'At 65 you get a 6-month golden window. No medical questions. After it closes, your health matters.'},
+{cat:'medicare',q:'Medicare Supplement policies in Florida can exclude pre-existing conditions for a maximum of:',opts:['3 months','6 months','12 months','24 months'],a:1,h1:'Medicare Supplement max pre-ex = 6 months. NOT 12 like regular health.',why:'Standard health = 12 months pre-ex exclusion. Medicare Supplement = only 6 months. Seniors almost certainly have pre-existing conditions so the law gives them a shorter exclusion.',trick:'Medicare Supp = half the time. Regular health = 12 months. Medicare Supplement = only 6 months.'},
+{cat:'medicare',q:'Which provision is NOT required in a Medicare Supplement policy?',opts:['Pre-existing condition exclusion up to 12 months','Free-look period of 30 days','Guaranteed issue rights','Suitability form'],a:0,h1:'12 months is TOO LONG. The max for Medicare Supplement is 6 months.',why:'12-month pre-existing exclusion is NOT allowed in Medicare Supplement (max is 6 months). Required: 30-day free look, guaranteed issue, suitability form.',trick:'The answer is the WRONG number. 12 months is prohibited. Max is 6 months.'},
+{cat:'medicare',q:'Medicare Part D primarily covers:',opts:['Hospital inpatient stays','Physician office visits','Prescription drug costs','Long-term nursing home care'],a:2,h1:'D = DRUGS. Part D = Prescription Drug Plan.',why:'Part D is the prescription drug benefit added in 2006, offered through private insurers contracting with Medicare.',trick:'D for DRUGS. All four: A=hospital, B=doctors, C=Choice (Advantage), D=Drugs.'},
+{cat:'medicare',q:'Medicare Part A primarily provides coverage for:',opts:['Physician and outpatient services','Hospital inpatient care, skilled nursing facility, and hospice','Prescription drug plans','Private managed care plans'],a:1,h1:'A = ADMITTED to the hospital.',why:'Part A covers: INPATIENT hospital care, skilled nursing facility, hospice. Most get Part A FREE after 40 quarters of Medicare taxes.',trick:'A = ADMITTED. Admitted = Part A covers it. Add skilled nursing and hospice too.'},
+{cat:'medicare',q:'Medicare Part B primarily covers:',opts:['Hospital inpatient care only','Physician services, outpatient care, and durable medical equipment','Prescription drug coverage','Medicare Advantage plans'],a:1,h1:'B = Between hospital and pharmacy. Doctors, outpatient, equipment.',why:'Part B covers: PHYSICIAN services, OUTPATIENT procedures, preventive care, durable medical equipment. Requires a monthly premium.',trick:'B = Between. Between hospital (A) and pharmacy (D). Part B = doctor visits and everyday medical stuff.'},
+{cat:'medicare',q:'What is required when selling a Medicare Supplement policy in Florida?',opts:['A variable product license from FINRA','A securities registration','A completed suitability form','Both a life and health license plus FINRA registration'],a:2,h1:'Suitability form confirms the policy FITS the buyer\'s needs.',why:'Florida requires a SUITABILITY form when selling Medicare Supplement to ensure the policy is appropriate for the specific buyer\'s needs and financial situation.',trick:'Suitability = SUITABLE. Does this policy FIT this person? The form proves you checked.'},
+{cat:'medicare',q:'Medicare Part C is also known as:',opts:['Original Medicare','Medigap or Medicare Supplement','Medicare Advantage','Medicare Select'],a:2,h1:'Part C = Medicare ADVANTAGE. Private plan replaces Original Medicare.',why:'Medicare Advantage (Part C) offered by private insurance companies approved by Medicare. Enrollees get benefits through a private plan instead of the government directly.',trick:'C = Choice. Part C gives you the CHOICE to get Medicare through a private company.'},
+{cat:'medicare',q:'What does Medicare NOT cover that Long-Term Care insurance specifically does cover?',opts:['Acute hospital stays','Custodial care and help with Activities of Daily Living','Emergency surgery','Physical therapy after surgery'],a:1,h1:'Medicare = MEDICAL care. LTC = PERSONAL CARE (bathing, dressing, eating).',why:'Medicare covers SKILLED CARE (nursing, therapy, medical). Does NOT cover CUSTODIAL CARE — help with basic activities of daily living (ADLs). This is the biggest Medicare gap.',trick:'Medicare will not pay someone to help you shower. LTC will.'},
+{cat:'medicare',q:'The free-look period for Medicare Supplement policies in Florida is:',opts:['10 days','20 days','30 days','45 days'],a:2,h1:'Medicare Supplement = 30 days. Senior products get longer review time.',why:'Medicare Supplement gets a 30-day free-look period (same as LTC) because seniors need MORE time to review complex, expensive policies. Standard policies get 10 days.',trick:'Senior products = 30 days. Regular products = 10 days. Both LTC and Medicare Supplement = 30 days.'},
+{cat:'medicare',q:'During the 6-month Medicare Supplement open enrollment at age 65, coverage must be offered:',opts:['Only to healthy applicants under age 67','With full medical underwriting required','On a guaranteed issue basis regardless of health','Only to those who have paid Medicare taxes for 40 quarters'],a:2,h1:'GUARANTEED ISSUE = no medical questions, no rejections, standard rates.',why:'During the 6-month open enrollment window, insurers MUST sell Medicare Supplement to ANYONE at standard rates — regardless of health history.',trick:'Guaranteed issue = guaranteed YES. No one can be turned down during the 6-month window.'},
+{cat:'medicare',q:'Medigap policies are designed to cover:',opts:['Custodial care and long-term nursing home costs','Prescription drug costs not covered by Part A','The gaps in Original Medicare such as deductibles and copayments','Vision, dental, and hearing that Medicare excludes'],a:2,h1:'MEDIGAP = fills the GAPS. Deductibles, copays, coinsurance.',why:'Original Medicare leaves gaps: Part A deductible, Part B deductible, 20% coinsurance. Medigap covers these gaps.',trick:'Medi-GAP = fills the GAPS. What Medicare leaves behind, Medigap picks up.'},
+{cat:'medicare',q:'Before Medicare Part A will cover skilled nursing facility care, the patient must have a qualifying hospital stay of at least:',opts:['1 day','3 days','5 consecutive days','7 days'],a:1,h1:'3-day hospital stay FIRST. No shortcut to skilled nursing coverage.',why:'Medicare requires a qualifying INPATIENT hospital stay of at least 3 CONSECUTIVE DAYS before covering skilled nursing facility care. Must be inpatient, not observation status.',trick:'3 before SNF. Hospital for 3 days FIRST, then skilled nursing coverage.'},
+{cat:'medicare',q:'Medicare is primarily funded by:',opts:['Voluntary premiums paid by beneficiaries only','Payroll taxes on wages and self-employment income','State government appropriations','Premium payments from private insurance companies'],a:1,h1:'Payroll taxes from working Americans fund Medicare.',why:'Medicare is primarily funded by the 2.9% payroll tax (1.45% employee plus 1.45% employer) on ALL wages. Pay in now, use it at 65.',trick:'Every paycheck you see Medicare tax deducted. Pay in now, use it at 65.'},
+{cat:'disability',q:'The elimination period in a disability income policy is best described as:',opts:['The period during which benefits are actively paid to the insured','The waiting period before disability income benefits begin','The free-look period for disability policies','The time allowed to file a disability claim after becoming disabled'],a:1,h1:'Elimination period = WAITING period. Like a deductible but in DAYS, not dollars.',why:'Elimination period = time you must be disabled BEFORE benefits start (typically 30, 60, 90, or 180 days). Longer elimination period = lower premium.',trick:'Eliminate the beginning. Before benefits start, you must WAIT. Longer wait = cheaper policy.'},
+{cat:'disability',q:'Under an own-occupation disability policy, the insured is considered disabled when they:',opts:['Cannot perform any type of work whatsoever','Cannot perform the duties of their own specific occupation','Cannot work at full capacity in any field','Have been hospitalized for any medical condition'],a:1,h1:'OWN job only. Cannot do YOUR specific job = disabled.',why:'Own-occupation is the BROADEST and most favorable disability definition. A surgeon with an injured hand is disabled even if they could teach or do paperwork.',trick:'OWN job test. Cannot do YOUR job? DISABLED. Even if you could do something else.'},
+{cat:'disability',q:'What event triggers the waiver of premium benefit on a life insurance policy?',opts:['The insured becomes partially disabled','The insured develops a terminal illness','The insured becomes totally disabled','The insured is hospitalized for more than 30 days'],a:2,h1:'TOTAL disability only. Partial disability does NOT trigger waiver of premium.',why:'Waiver of premium rider waives future premiums if the insured becomes TOTALLY disabled. Partial disability means some income is still coming in.',trick:'TOTAL disability = FREE policy. Cannot work at all = stop paying premiums.'},
+{cat:'disability',q:'When disability income benefits are received completely income tax free, it means:',opts:['The employer paid all the premiums with pre-tax dollars','The government subsidized the plan','The employee paid all the premiums with their own after-tax dollars','A trust fund paid the premiums on the employee\'s behalf'],a:2,h1:'After-tax IN = tax-free OUT. You already paid tax on the premium money.',why:'Tax treatment follows the PREMIUM PAYER rule: YOU pay with AFTER-TAX money = benefits come out TAX FREE. EMPLOYER pays with PRE-TAX money = benefits are TAXABLE.',trick:'Tax in = tax free out. Tax free in = taxed out. Whatever was not taxed going in gets taxed coming out.'},
+{cat:'disability',q:'Under the any-occupation disability definition, an insured is disabled only if they:',opts:['Cannot perform the duties of their own specific occupation','Cannot perform any job they are reasonably suited for by education and experience','Are completely and permanently incapacitated from all activity','Have been certified disabled by the Social Security Administration'],a:1,h1:'ANY job test. If you CAN do any suitable work, you are NOT disabled.',why:'Any-occupation is the STRICTEST definition: unable to perform ANY gainful occupation reasonably suited by education and experience. Much harder to qualify.',trick:'ANY job test. If you can do ANYTHING reasonable, you are not disabled.'},
+{cat:'disability',q:'A partial disability benefit in a disability income policy pays:',opts:['The same as the full total disability benefit','Nothing — only total disability is covered','A reduced income benefit proportional to the income loss','A lump sum payment regardless of actual income loss'],a:2,h1:'PARTIAL work = PARTIAL benefit. Some money but not the full amount.',why:'Partial disability: can still work at REDUCED capacity. Policy pays a REDUCED benefit to make up part of the income difference.',trick:'Partial work = partial pay from insurance. Fill the gap between what you earn and what you used to earn.'},
+{cat:'disability',q:'An optionally renewable disability policy means:',opts:['The insured always has the right to renew regardless of health','The insurer can choose whether or not to renew at each renewal date','The policy can only be cancelled under specific listed conditions','Both the insurer and insured must agree to renew each year'],a:1,h1:'OPTIONAL for the INSURER. They choose whether to keep you or drop you.',why:'Optionally renewable = INSURER has the OPTION to cancel at each renewal date for any reason. Renewability ladder: cancelable, optionally renewable, conditionally, guaranteed, noncancellable.',trick:'Optional = insurer can say NO at renewal. Like a landlord choosing not to renew your lease.'},
+{cat:'disability',q:'A conditionally renewable disability policy allows the insurer to cancel only:',opts:['At any time for any reason with 30 days notice','Under specific conditions stated in the policy such as a change of occupation','When the insured files more than 3 claims in a year','When the insurer chooses not to renew the entire class of policies'],a:1,h1:'Conditional = there must be a REASON. Cannot cancel for no reason.',why:'Conditionally renewable = insurer can ONLY cancel under specific CONDITIONS spelled out in the policy — like if insured changes to a hazardous occupation.',trick:'Conditions required to cancel. The insurer needs a REASON. Cannot cancel just because they feel like it.'},
+{cat:'disability',q:'A full disability income insurance policy pays benefits when the insured becomes disabled due to:',opts:['Accidents only','Sickness only','Both accidents and sickness','Only work-related injuries'],a:2,h1:'Full coverage = BOTH causes. Accident OR sickness = benefits.',why:'A comprehensive disability income policy covers BOTH accidental injuries AND sickness. Most disabilities are caused by illness not accidents.',trick:'Full disability = FULL causes. Both accident AND sickness.'},
+{cat:'disability',q:'Which disability policy type can NEVER be cancelled by the insurer AND has premiums that can NEVER be increased?',opts:['Guaranteed renewable','Conditionally renewable','Noncancellable','Optionally renewable'],a:2,h1:'NONcancellable = NOTHING can change. Cannot cancel, cannot raise YOUR premium. Ever.',why:'Noncancellable = GOLD STANDARD: insurer cannot cancel AND cannot raise the individual\'s premium at all for the life of the policy.',trick:'NONcancellable = nothing. No cancellation. No premium hike. Locked forever.'},
+{cat:'ltc',q:'The free-look period for qualified Long-Term Care policies sold in Florida is:',opts:['10 days','20 days','30 days','40 days'],a:2,h1:'LTC = 30 days. Longest free-look because most expensive and complex.',why:'LTC policies get a 30-day free-look period because they are complex, expensive, and primarily purchased by seniors who need extra time.',trick:'Senior products = 30 days. Regular products = 10 days. LTC and Medicare Supplement both = 30 days.'},
+{cat:'ltc',q:'Long-Term Care insurance primarily pays for:',opts:['Acute hospital care and surgery','Custodial care and help with Activities of Daily Living','Skilled nursing care covered by Medicare','Emergency room treatment and urgent care'],a:1,h1:'LTC = personal care. Bathing, dressing, eating — things Medicare REFUSES to cover.',why:'LTC insurance covers CUSTODIAL CARE — helping with basic activities of daily living (ADLs). The 6 ADLs: bathing, dressing, eating, toileting, transferring, continence.',trick:'6 ADLs: Bathing, Dressing, Eating, Toileting, Transferring, Continence. Need help with 2+ = LTC pays.'},
+{cat:'ltc',q:'In Florida, lapse notices for Long-Term Care policies must also be sent to:',opts:['The primary beneficiary of the policy','A designated secondary addressee','The Department of Financial Services directly','The insured\'s primary care physician'],a:1,h1:'Secondary addressee = backup contact so the senior does not accidentally lapse.',why:'Florida requires LTC policies to allow the insured to designate a SECONDARY ADDRESSEE who ALSO receives lapse notices. Protects seniors with cognitive decline from accidental lapses.',trick:'If the senior misses the bill notice, the family member gets one too. Prevents accidental cancellation.'},
+{cat:'ltc',q:'The Florida Long-Term Care Partnership Program primarily protects:',opts:['LTC insurance premium costs from rising too fast','Assets from Medicaid spend-down requirements','Social Security retirement benefits from being reduced','Medicare premiums for low-income seniors'],a:1,h1:'Partnership = protect your assets from Medicaid spend-down.',why:'Florida LTC Partnership: for every DOLLAR your qualified LTC policy pays in benefits, protect one DOLLAR of assets from Medicaid spend-down.',trick:'LTC benefits paid = assets protected dollar-for-dollar from Medicaid.'},
+{cat:'ltc',q:'When LTC insurance benefits are exhausted and personal assets are spent down, which program provides coverage?',opts:['Medicare Part A','Social Security disability','Medicaid','State workers compensation'],a:2,h1:'Medicaid is the last resort. Once you have almost nothing left, Medicaid steps in.',why:'Medicaid provides healthcare including long-term care for people with very LOW income and assets. Once LTC insurance and assets are exhausted, Medicaid pays.',trick:'Medicaid catches you at the bottom after everything runs out. Medicare won\'t pay. Medicaid will.'},
+{cat:'ltc',q:'The waiting period before Long-Term Care insurance benefits begin is called the:',opts:['Grace period','Free-look period','Elimination period','Probationary period'],a:2,h1:'Same as disability — ELIMINATION period. A deductible in time.',why:'LTC policies have an ELIMINATION PERIOD (usually 90 days). You pay for the first 90 days of care yourself — dramatically reduces the premium.',trick:'Elimination period = YOU pay first. After the wait, insurance kicks in. Longer wait = cheaper policy.'},
+{cat:'ltc',q:'Activities of Daily Living (ADLs) include all of the following EXCEPT:',opts:['Bathing','Dressing','Driving a vehicle','Eating'],a:2,h1:'ADLs are basic SURVIVAL tasks. Driving is a SKILL, not a survival need.',why:'The 6 ADLs: Bathing, Dressing, Eating, Toileting, Transferring, Continence. DRIVING is a complex skill — NOT an ADL.',trick:'BDETCC = Bathing, Dressing, Eating, Toileting, Transferring, Continence. Driving is NOT in the list.'},
+{cat:'ltc',q:'Fraternal benefit societies primarily issue insurance to:',opts:['The general public commercially','Exclusively to their own members','Government-backed health insurance programs','Credit life insurance tied to loans'],a:1,h1:'Fraternal societies = for their own MEMBERS only. Nonprofit brotherhoods.',why:'Fraternal benefit societies (Knights of Columbus, Elks, Masons) are nonprofit organizations providing life insurance EXCLUSIVELY to their members.',trick:'Fraternal = FRATERNITY. Members only club that provides insurance to its own people.'},
+{cat:'annuities',q:'When does an immediate annuity begin paying benefits?',opts:['After a 12-month accumulation period','Within one payment interval after the single premium is paid','At the annuitant\'s 65th birthday automatically','After a 6-month waiting period required by law'],a:1,h1:'IMMEDIATE = RIGHT AWAY. One lump sum in, payments start immediately.',why:'An immediate annuity converts a LUMP SUM into an INCOME STREAM almost instantly — within one payment interval (monthly = first payment within a month).',trick:'IMMEDIATE = instant. Put in a lump sum, get a check next month.'},
+{cat:'annuities',q:'Which annuity settlement option pays the HIGHEST monthly benefit amount?',opts:['Joint and survivor annuity','Life with 10-year period certain','Straight life (life only)','Fixed period certain'],a:2,h1:'Straight life = highest payment. When you die, ALL payments stop. Maximum risk.',why:'Straight life pays the MOST per month because the insurer takes back everything when you die — no refund, no survivor benefit. Maximum risk = maximum reward.',trick:'Straight life = highest pay. When you die, payments STOP. Biggest gamble = biggest reward.'},
+{cat:'annuities',q:'Under Florida law, variable annuity policyowners must be notified of accumulated value:',opts:['Once each year','Only when the policyholder requests it','Once each month','Twice each year'],a:0,h1:'Annual statement required. Once a year is what Florida law requires.',why:'Variable annuities invest in SEPARATE ACCOUNTS so value FLUCTUATES. Florida requires an ANNUAL statement showing the current accumulated value.',trick:'Variable = changes in value. Insurer must tell you once a YEAR what it is worth.'},
+{cat:'annuities',q:'To sell variable annuities, an agent must have:',opts:['Only a life insurance license','Only a FINRA Series 7 license','Both a life insurance license AND FINRA securities registration','A property and casualty license plus FINRA registration'],a:2,h1:'Two licenses: insurance (state) + securities (FINRA). Variable = investments.',why:'Variable annuities invest in separate accounts (like mutual funds) making them SECURITIES. Need BOTH a life insurance license AND FINRA registration.',trick:'Variable = two licenses. One for insurance, one for investments.'},
+{cat:'annuities',q:'A deferred annuity differs from an immediate annuity because:',opts:['It pays higher monthly amounts','It has an accumulation phase before payout begins','It requires no premium payment','It can only pay benefits as a lump sum'],a:1,h1:'DEFERRED = DELAY. Money grows for years BEFORE you start collecting.',why:'Deferred annuity has TWO phases: ACCUMULATION (money grows tax-deferred) and DISTRIBUTION (income). You fund it over many years BEFORE retirement.',trick:'Deferred = DELAY collecting. Fund it now, collect later. Two phases: put in, take out.'},
+{cat:'annuities',q:'The accumulation phase of an annuity refers to:',opts:['The period when benefits are actively paid to the annuitant','The period when premiums are paid in and value grows tax-deferred','The period immediately after the annuitant dies','The waiting period required before the contract is issued'],a:1,h1:'Accumulation = BUILDING. Money going IN and growing. The saving stage.',why:'Accumulation phase = funding the annuity, paying premiums, letting value GROW tax-deferred. Growth is TAX-DEFERRED — do not pay taxes on gains until distribution.',trick:'Accumulation = ACCUMULATE (save). Like filling a bucket. Annuitization phase = USE the bucket.'},
+{cat:'annuities',q:'A life with period certain annuity option guarantees:',opts:['The highest possible monthly payment with no guarantees','Payments for life with a guaranteed minimum payment period even if death occurs early','Payments to two people as long as either is alive','A fixed number of payments regardless of whether the annuitant is alive'],a:1,h1:'Both lifetime AND minimum guaranteed years. Best of both worlds.',why:'Life with period certain pays for LIFE but guarantees minimum payments. Die in year 3 of 10-year certain period = beneficiary gets 7 more years of payments.',trick:'Life + guarantee. Lifetime income AND if you die early, beneficiary gets remaining payments.'},
+{cat:'annuities',q:'The annuity exclusion ratio is used to determine:',opts:['The maximum annual premium contribution allowed','The proportion of each payment that is tax-free return of investment vs taxable gain','The maximum age at which a person can purchase an annuity','The ratio of the annuity value to the original premium paid'],a:1,h1:'You already paid tax on contributions. Exclusion ratio finds the tax-free portion.',why:'Exclusion ratio: investment in contract divided by expected return = what percentage of each payment is tax-free return of your own money. The GAIN is taxable.',trick:'Exclusion ratio = what portion is EXCLUDED from taxes. Your own money comes back tax-free.'},
+{cat:'annuities',q:'A joint and survivor annuity pays benefits:',opts:['Only until the first of the two annuitants dies','As long as either of the two annuitants is alive','Only for a fixed number of years regardless of survival','In a lump sum when one of the annuitants dies'],a:1,h1:'Joint and survivor = keeps paying as long as EITHER person is alive.',why:'Joint and survivor insures TWO lives (usually spouses). Benefits continue until the LAST one dies. Payments may reduce after the first death depending on the option selected.',trick:'Joint AND survivor. BOTH are covered. Payments continue until NEITHER is alive.'},
+{cat:'annuities',q:'The consequence of an improper annuity sale in Florida is:',opts:['A written warning letter only for first offense','Criminal prosecution only','Monetary restitution to the client plus possible license action','Only a fine payable to the state'],a:2,h1:'RESTITUTION = give the client their money BACK. The victim gets made whole.',why:'When an annuity is improperly sold, Florida can order MONETARY RESTITUTION — the agent must give the client back their money. Additional penalties: fines, license suspension or revocation.',trick:'Improper sale = pay back the client first. RESTITUTION = giving back what was taken.'},
+{cat:'regulation',q:'Which Florida entity is responsible for approving insurance policy forms?',opts:['Department of Financial Services (DFS)','Financial Services Commission (FSC)','National Association of Insurance Commissioners (NAIC)','Office of Insurance Regulation (OIR)'],a:3,h1:'OIR regulates COMPANIES and products. DFS regulates PEOPLE (agents).',why:'OIR approves policy FORMS and RATES, licenses insurance COMPANIES, oversees solvency. DFS licenses agents and handles complaints. FSC oversees both. NAIC has no actual power.',trick:'OIR = cOmpanIes and Rates. DFS = agentS. FSC = boss of both. NAIC = just suggestions.'},
+{cat:'regulation',q:'The Department of Financial Services (DFS) in Florida is responsible for:',opts:['Approving insurance policy forms and rates','Licensing insurance agents and handling consumer complaints','Setting investment policy for insurance company reserves','Overseeing securities markets in Florida'],a:1,h1:'DFS = people regulator. Licenses agents, processes complaints, investigates fraud.',why:'DFS handles the PEOPLE side: licensing agents, adjuster licensing, investigating consumer complaints, combating insurance fraud.',trick:'DFS = Directly dealing with people. OIR = deals with companies.'},
+{cat:'regulation',q:'Florida agents are required to notify the DFS of a change of address within how many days?',opts:['10 days','30 days','60 days','90 days'],a:1,h1:'30 days = one month. The DFS needs to know where to reach you.',why:'Florida requires agents to notify DFS within 30 days of any change of address. DFS uses this for license renewals, investigations, and official notices.',trick:'30 days = 1 month. You moved? Tell DFS in a month.'},
+{cat:'regulation',q:'An insurance agent in Florida may represent an unauthorized insurer:',opts:['With written consent from the DFS','In surplus lines situations with proper authorization','Never under any standard circumstances','With written consent from the prospective insured'],a:2,h1:'NEVER in standard circumstances. Representing unauthorized insurers is absolutely prohibited.',why:'It is ILLEGAL for Florida agents to represent unauthorized (unlicensed) insurers in Florida. EXCEPTION: Surplus lines agents with specific authorization and proper process.',trick:'Unauthorized = illegal. NEVER represent them in standard transactions.'},
+{cat:'regulation',q:'The primary purpose of insurance regulation in Florida is to:',opts:['Maximize profits for insurance companies','Maintain the solvency of insurance companies','Reduce insurance premiums for all consumers','Increase competition among insurance companies'],a:1,h1:'Solvency first. If companies cannot pay claims, nothing else matters.',why:'PRIMARY purpose of insurance regulation = SOLVENCY — ensuring companies have enough money to pay claims. Everything else (consumer protection, fair rates) is secondary.',trick:'Solvency = company can pay. A broke insurer cannot protect anyone.'},
+{cat:'regulation',q:'Which type of insurance product requires FINRA securities registration to sell?',opts:['Whole life insurance','Term life insurance','Variable life insurance and variable annuities','Universal life insurance'],a:2,h1:'VARIABLE products = investments = need securities license (FINRA).',why:'Variable life and variable annuities invest in SEPARATE ACCOUNTS — making them SECURITIES as well as insurance. Need FINRA registration PLUS state insurance license.',trick:'Variable = investments = two licenses. Everything else = insurance only = one license.'},
+{cat:'regulation',q:'The NAIC\'s primary role in insurance regulation is to:',opts:['Directly license and regulate all insurance companies nationally','Approve policy forms for all 50 states','Promote uniformity in insurance laws by developing model legislation','Issue federal insurance licenses that supersede state licenses'],a:2,h1:'NAIC = suggestions only. No power. No enforcement. Just model laws.',why:'NAIC is a voluntary organization of state insurance regulators. It develops MODEL LAWS that states can choose to adopt or not. It has ZERO direct regulatory authority.',trick:'NAIC = suggestions. Cannot force any state to do anything.'},
+{cat:'regulation',q:'Which Florida entity oversees and has authority over both the OIR and the DFS?',opts:['The Florida Governor\'s office','The NAIC','The Financial Services Commission (FSC)','The Federal Insurance Office'],a:2,h1:'FSC = the boss of OIR and DFS. Top of the Florida insurance hierarchy.',why:'The Florida Financial Services Commission (FSC) governs both the OIR and the DFS. Made up of the Governor and several cabinet members.',trick:'OIR and DFS are siblings. FSC is the parent. FSC = top of the family tree.'},
+{cat:'regulation',q:'In Florida, the notice regarding replacement of a life insurance policy must be kept on file for:',opts:['1 year','2 years','3 years','5 years'],a:2,h1:'3 years. Both agent and insurer must keep the replacement notice for 3 years.',why:'Florida requires the Notice Regarding Replacement to be retained for 3 YEARS by both the AGENT and the REPLACING INSURER.',trick:'3 years for replacement notices. 3 strikes = 3 years in insurance recordkeeping.'},
+{cat:'regulation',q:'In Florida, the required advance notice to cancel a health insurance policy is:',opts:['10 days','30 days','45 days','60 days'],a:2,h1:'45 days for health cancellation. More than a month but less than two months.',why:'Florida requires 45 days advance notice for health insurance cancellation by the insurer. Gives policyholders time to find replacement coverage.',trick:'45 days = health cancellation notice. Midway between 30 and 60.'},
+{cat:'regulation',q:'For life insurance, insurable interest must exist at:',opts:['The time the death claim is filed only','The time the policy is applied for and issued only','Both at the time of issuance and at the time of claim','At no particular required time under Florida law'],a:1,h1:'Life insurance: insurable interest only required at INCEPTION. Not at time of death.',why:'For life insurance, insurable interest must exist at policy INCEPTION only. UNLIKE property insurance (where it must exist at time of loss), life insurance does not require it at death.',trick:'Life insurance: insurable interest at START only. Property insurance = needs it at LOSS too.'},
+{cat:'regulation',q:'The grace period for life insurance premiums in Florida is always:',opts:['7 days regardless of payment mode','10 days regardless of payment mode','20 days regardless of payment mode','31 days regardless of payment mode'],a:3,h1:'Life insurance ALWAYS gets 31 days. No matter how often you pay.',why:'Life insurance grace period = 31 days REGARDLESS of payment mode. HEALTH is DIFFERENT: monthly = 10 days, weekly = 7 days.',trick:'Life = 31 days ALWAYS. Health = 10 monthly, 7 weekly.'},
+{cat:'regulation',q:'Utmost good faith in insurance contracts means:',opts:['The insurer must always pay all claims without question','The agent must recommend the most suitable product available','Both parties to the contract must disclose all material facts honestly','The state must approve all insurance contract changes'],a:2,h1:'BOTH sides must be completely honest. No hiding, no lying, no tricks.',why:'Utmost good faith (uberrimae fidei) means both INSURER and INSURED must act with complete honesty and disclose all MATERIAL facts. Honesty is a LEGAL obligation in insurance.',trick:'Utmost = MAXIMUM good faith. Both sides must be totally honest.'},
+{cat:'regulation',q:'A material fact in insurance is one that:',opts:['Is always required to be in writing','Would have changed the insurer\'s decision if they had known it','Was verified by an independent source','Appeared on a prior insurance application'],a:1,h1:'Material = it MATTERS. Would have changed the underwriting decision.',why:'A fact is MATERIAL if knowing it would have caused the insurer to decline, charge more, or change the policy. Example: hiding cancer history = material. Wrong middle name = not material.',trick:'Material = matters. Would insurer have done something DIFFERENT if they knew? YES = material.'},
+{cat:'regulation',q:'An agent who collects a premium and does not remit it to the insurer has committed:',opts:['Misrepresentation','Twisting','Conversion (theft)','Rebating'],a:2,h1:'Taking client money and not paying the insurer = THEFT (conversion).',why:'Conversion = intentional taking of another\'s property. Collecting a premium and not sending it to the insurer is theft of client funds — criminal act and grounds for license revocation.',trick:'Collect premium, keep the money = CONVERSION (theft). Gets you arrested AND loses your license.'},
+{cat:'unfair',q:'An example of false advertising in insurance would be:',opts:['A celebrity endorsement paid for by the insurer','An insurer advertising in an insurance trade journal','An insurer exaggerating dividend performance in a magazine advertisement','An agent spending more than $25 on a marketing gift for a client'],a:2,h1:'False advertising = lying to the GENERAL PUBLIC.',why:'False advertising means making misleading statements to the GENERAL PUBLIC to attract business. Exaggerating dividends in a public ad misleads people about the policy\'s value.',trick:'False advertising = lying in PUBLIC (ads, brochures, TV). Misrepresentation = lying to ONE person privately.'},
+{cat:'unfair',q:'An example of rebating in insurance would be:',opts:['Using intimidation to force someone to buy a policy','Offering a client cash or a gift not mentioned in the policy as an inducement to buy','A mutual insurance company paying policy dividends to policyowners','Reducing premiums for an entire class of lower-risk insureds'],a:1,h1:'Rebating = giving something of value NOT in the contract as a bribe to buy.',why:'Rebating means giving or PROMISING to give a buyer something of value NOT specified in the policy in exchange for buying. Policy dividends ARE legal because they are IN the policy.',trick:'Rebating = a BRIBE. NOT IN THE CONTRACT. If it is in the policy (dividends), legal. If extra, illegal.'},
+{cat:'unfair',q:'Defamation in the insurance industry occurs when an agent or insurer:',opts:['Makes false statements about a competitor insurer to damage their reputation','Misrepresents the provisions of their own company\'s policy','Lies about an applicant\'s medical history to get approval','Replaces a client\'s existing policy with false comparisons'],a:0,h1:'Defamation = trash talking a COMPETITOR with LIES.',why:'Defamation = making FALSE statements about another insurance company to damage their reputation or business. True statements, even negative ones, are not defamation.',trick:'Defamation = FAKE bad news about a competitor. Lies about OTHERS.'},
+{cat:'unfair',q:'Which of the following is classified as an Unfair Trade Practice under Florida law?',opts:['Properly completed policy replacement with full disclosure','Sharing commissions between two licensed agents','Coercion — using threats or force to compel someone to buy insurance','Acting as a fiduciary for a client\'s investments'],a:2,h1:'Coercion = threats plus insurance = illegal. Period.',why:'Coercion = using FORCE, THREATS, or INTIMIDATION to compel someone to buy, sell, or surrender an insurance policy. Removes free choice from the transaction.',trick:'Coercion = THREAT. Force someone to buy insurance = coercion = illegal.'},
+{cat:'unfair',q:'Twisting in insurance is defined as:',opts:['Selling any replacement policy for higher commissions','Making misrepresentations about an existing policy to induce someone to replace it','Repeatedly replacing a client\'s policies primarily to earn new commissions','Sharing commissions with someone who is not licensed'],a:1,h1:'Twisting = ONE lie that causes ONE replacement.',why:'Twisting = using misrepresentation or misleading comparisons to convince a policyholder to REPLACE their existing policy. KEY: MISREPRESENTATION used to INDUCE replacement.',trick:'Twisting = twist the facts to switch. One lie leads to one replacement.'},
+{cat:'unfair',q:'Churning in the insurance industry means:',opts:['Selling policies to minors without parental consent','Misrepresenting a policy once to get someone to replace it','An agent repeatedly replacing a client\'s policies mainly to generate new commissions','Splitting commissions illegally with unlicensed people'],a:2,h1:'Churning = REPEATED replacements, same agent, just for COMMISSIONS.',why:'Churning (internal replacement) = agent repeatedly replaces client policies — even within same company — PRIMARILY to earn new first-year commissions. Hurts the client.',trick:'Churning = going around and around. SAME agent, MULTIPLE replacements, SAME client. All for commissions.'},
+{cat:'unfair',q:'Misrepresentation in insurance means:',opts:['Misleading the general public through media advertisements','Making false statements about a competitor company','Making false or misleading statements to a specific person about a policy\'s benefits','Offering an illegal gift to induce someone to buy a policy'],a:2,h1:'Misrepresentation = lying to ONE specific person about a policy.',why:'Misrepresentation = FALSE statements to a SPECIFIC PERSON about terms, benefits, or conditions of an insurance policy. Different from false advertising (general public).',trick:'Misrepresentation = lying to ONE client. False advertising = lying to EVERYONE (public).'},
+{cat:'unfair',q:'The key difference between false advertising and misrepresentation is:',opts:['False advertising involves securities, misrepresentation involves insurance only','False advertising targets the general public, misrepresentation targets an individual','False advertising is criminal, misrepresentation is just administrative','False advertising involves premiums, misrepresentation involves benefits'],a:1,h1:'Scale is the difference. Public = false advertising. Individual = misrepresentation.',why:'Both involve lies. DIFFERENCE = the AUDIENCE. False advertising targets the GENERAL PUBLIC. Misrepresentation targets a SPECIFIC INDIVIDUAL during a sales conversation.',trick:'Audience is the key. Lying in an AD = false advertising. Lying to your CLIENT = misrepresentation.'},
+{cat:'unfair',q:'An agent who uses threats or force to compel a potential client to purchase insurance has committed:',opts:['Twisting','Rebating','Coercion','Defamation'],a:2,h1:'Threats plus forcing someone to buy = COERCION.',why:'Coercion = use of FORCE, THREATS, or INTIMIDATION to compel insurance transactions. Insurance must be a voluntary transaction.',trick:'Coerce = FORCE. Threatened into buying insurance = coercion.'},
+{cat:'unfair',q:'An agent giving a client a $50 gift card to encourage them to buy a policy has committed:',opts:['Twisting','Rebating','Defamation','Coercion'],a:1,h1:'Gift = something of value NOT in the contract = REBATING.',why:'ANY gift, cash, or thing of value given as an inducement to buy insurance — when NOT mentioned in the policy — is REBATING. Does not matter if it is $5 or $5,000.',trick:'Any gift = rebating. Does not matter the amount. Even a small gift is technically rebating.'},
+{cat:'unfair',q:'Boycott as an unfair trade practice in insurance means:',opts:['Refusing to pay claims to specific groups of policyholders','Conspiring with other insurers or agents to restrain trade or block competition','Cancelling a policy mid-term without proper notice','Charging different premiums based on race or religion'],a:1,h1:'Boycott = CONSPIRACY. Multiple parties working together to crush competition.',why:'Boycott = conspiring with OTHER companies or agents to RESTRAIN TRADE — to prevent or block competition in the insurance marketplace. An antitrust violation.',trick:'Boycott = conspiracy. MULTIPLE companies working TOGETHER to eliminate competition.'},
+{cat:'unfair',q:'Unfair discrimination in insurance is defined as:',opts:['Charging different premiums for smokers versus non-smokers','Treating similarly situated risks differently without actuarial justification','Refusing to insure people in high-crime neighborhoods','Charging higher premiums for older applicants'],a:1,h1:'Unfair = no good reason. Same risk, different treatment, without math to back it up.',why:'Unfair discrimination = treating similar risks DIFFERENTLY without ACTUARIAL JUSTIFICATION. LEGAL: smokers pay more (actuarially proven). ILLEGAL: different rates based on race or religion.',trick:'Discrimination is OK if math backs it up. Smokers pay more = legal. Race-based rates = illegal.'},
+{cat:'underwriting',q:'Underwriters may NOT acquire information for underwriting decisions from which source?',opts:['MIB (Medical Information Bureau) report','Attending Physician Statement','Genetic testing results','The insurance application itself'],a:2,h1:'Genetic testing = PROHIBITED. Cannot be used to discriminate.',why:'GINA (Genetic Information Nondiscrimination Act) prohibits using GENETIC TEST RESULTS in underwriting. MIB, APS, and applications are all legal sources.',trick:'Genetics = off limits. Everything else (MIB, APS, inspection, application) = allowed.'},
+{cat:'underwriting',q:'The MIB (Medical Information Bureau) provides underwriters with:',opts:['Credit scores and financial history of applicants','Driving records and accident history','Medical information from prior insurance applications','Criminal background and court records'],a:2,h1:'MIB = past insurance medical history. Catches people who lie on multiple applications.',why:'MIB shares MEDICAL INFORMATION from past insurance applications among member companies. Checks for INCONSISTENCIES across multiple applications.',trick:'MIB = medical memory. Remembers what you told insurance companies in the past.'},
+{cat:'underwriting',q:'An intentional misrepresentation on an insurance application is legally classified as:',opts:['Concealment','An innocent mistake','Fraud','A warranty breach'],a:2,h1:'INTENTIONAL lying = FRAUD. Big difference from an accidental mistake.',why:'FRAUD = intentional deception. Deliberately lying about health history = FRAUD. Voids the contract at any time — even after the 2-year contestability period.',trick:'Intent is everything. Deliberately lied = FRAUD. Void forever.'},
+{cat:'underwriting',q:'A material misrepresentation is one that:',opts:['Is any false statement regardless of its impact','Would have affected the insurer\'s decision to issue or price the policy','Is made accidentally without the applicant knowing it was wrong','Is a minor inaccuracy about irrelevant personal information'],a:1,h1:'MATERIAL = it MATTERS to the underwriting decision.',why:'A misrepresentation is MATERIAL if the insurer WOULD HAVE made a different decision — denied or charged more — had they known the truth.',trick:'Material = matters. Would insurer have done something DIFFERENT if they knew? YES = material.'},
+{cat:'underwriting',q:'The Attending Physician Statement (APS) is requested by:',opts:['The insurance applicant when they want to speed up approval','The insurance agent to build a stronger case for the client','The insurance company\'s underwriting department','The MIB on behalf of all member companies'],a:2,h1:'The INSURER requests APS. They need more medical detail from your own doctor.',why:'When underwriter needs MORE detailed medical information, they request APS directly from applicant\'s ATTENDING PHYSICIAN. Insurer pays for the APS.',trick:'APS = Insurer asks YOUR doctor directly. Insurer pays. Agent has nothing to do with it.'},
+{cat:'underwriting',q:'A guaranteed issue insurance policy is issued:',opts:['Only to people with excellent health ratings','Without any medical underwriting regardless of health status','Without the possibility of ever being cancelled','With guaranteed level premiums that can never increase'],a:1,h1:'Guaranteed issue = guaranteed YES. No medical questions, no rejection possible.',why:'Guaranteed issue = insurer MUST issue coverage to ANYONE who applies during the eligible period. No medical questions, no health exam, no underwriting.',trick:'Guaranteed issue = GUARANTEED YES. Does not matter if you are sick. Apply = get it.'},
+{cat:'underwriting',q:'When an insurance application is changed or corrected after it is written, what is required?',opts:['The agent must sign a correction certificate','An entirely new application must be completed from scratch','The applicant must initial or sign the change to acknowledge it','Two witnesses must sign confirming the correction'],a:2,h1:'Applicant initials = applicant APPROVES the change. Their consent is required.',why:'Any changes to an insurance application must be acknowledged by the APPLICANT through initials or signature. Prevents agents from making unauthorized changes.',trick:'Changed something on the application? The CUSTOMER must initial it. Not the agent.'},
+{cat:'underwriting',q:'A hazardous hobby such as car racing would most likely result in:',opts:['Automatic denial of any life insurance application','An excluded risk or higher premium charged','A lower premium due to demonstrated courage','No change to the standard premium or coverage'],a:1,h1:'Hazardous hobby = HIGHER premium or EXCLUDED. Not automatic denial.',why:'Insurers PRICE the risk, not eliminate it. Common approaches: charge a higher premium (rated policy) or exclude the specific hazardous activity.',trick:'Risky hobby = higher price or excluded. Insurers price risk. They insure you, just charge more.'},
+{cat:'underwriting',q:'The primary purpose of a conditional receipt when given to an applicant is to:',opts:['Guarantee immediate unconditional coverage from the moment of application','Provide temporary coverage effective on the application date if the applicant qualifies','Permanently bind the insurer to issue the policy as applied for','Allow the applicant to change premium payment modes later'],a:1,h1:'Conditional receipt = temporary coverage IF you qualify.',why:'Conditional receipt = CONDITIONAL temporary coverage from APPLICATION DATE. Condition: applicant must qualify for the policy as applied for.',trick:'Conditional = condition required. Coverage IF you qualify. No qualification = no coverage.'},
+{cat:'underwriting',q:'The waiver of premium benefit on a life insurance policy becomes effective as of:',opts:['The date the claim is formally approved by the insurance company','The date the policy was originally issued','The date the disability actually began','The date all premium payments stopped'],a:2,h1:'Retroactive to the date disability STARTED. Not when approved.',why:'Waiver of premium is RETROACTIVE to the date the disability began. Premiums paid AFTER disability onset will be REFUNDED once the waiver is approved.',trick:'Retroactive = goes back to when you first got sick. Premiums paid since then get refunded.'},
+{cat:'underwriting',q:'Insurable interest for close family members (spouses, parents, children) is based on:',opts:['Demonstrated financial dependency only','Love and affection between family members','A legally documented business relationship','The medical underwriting risk profile'],a:1,h1:'Family insurable interest = LOVE AND AFFECTION. Emotional bond is enough.',why:'For FAMILY MEMBERS, insurable interest is presumed based on love and affection. For BUSINESS relationships, financial insurable interest must be demonstrated.',trick:'Family = love is enough. Business = show me the money. Different rules for different relationships.'},
+{cat:'underwriting',q:'Which of the following is NOT a valid source of underwriting information?',opts:['Attending Physician Statement (APS)','MIB report','Genetic testing results','Inspection or investigative report'],a:2,h1:'Genetic testing = PROHIBITED underwriting source. The law specifically bans it.',why:'GINA specifically prohibits genetic test results in insurance underwriting. Valid sources: APS, MIB, inspection reports, the application, paramedical exams.',trick:'Genetics = banned. Everything else (MIB, APS, inspection, application) = allowed.'},
+{cat:'retirement',q:'Roth IRA contributions are made with:',opts:['Pre-tax dollars that reduce your current taxable income','After-tax dollars that do not reduce your current taxes','Employer-matched dollars that are always tax-free','Tax-deductible dollars in most situations'],a:1,h1:'Roth = AFTER-TAX in. Tax-FREE out. Pay tax now, enjoy freedom later.',why:'Roth IRA contributions = AFTER-TAX dollars. No current deduction. Qualified withdrawals in retirement are completely TAX FREE — including all growth.',trick:'Roth = pay tax going IN, free going OUT. Traditional = deduct now, tax later. Roth = tax now, free later.'},
+{cat:'retirement',q:'For qualified (tax-free) Roth IRA distributions, two conditions must be met:',opts:['Age 65+ and account open at least 1 year','Age 59½+ and account open at least 5 years','Age 55+ and employed for the last 10 years','Age 62+ and maximum contribution each year'],a:1,h1:'TWO requirements: age 59½ AND 5-year clock. Both required.',why:'For Roth IRA distribution to be QUALIFIED: (1) At least age 59½, AND (2) Account open at least 5 years. BOTH conditions must be met.',trick:'Two conditions: 59½ years old PLUS 5 years old account. Both must be true for tax-free withdrawal.'},
+{cat:'retirement',q:'The Social Security Primary Insurance Amount (PIA) represents:',opts:['The minimum benefit everyone receives regardless of work history','The disability benefit amount for totally disabled workers','The full retirement benefit at the worker\'s full retirement age','The survivor benefit paid to a spouse after the worker\'s death'],a:2,h1:'PIA = your FULL benefit at full retirement age. The baseline.',why:'PIA = FULL benefit at FULL RETIREMENT AGE (FRA). Take benefits EARLY? Permanently reduced from PIA. Delay past FRA (up to 70)? Permanently increased above PIA.',trick:'PIA = your home base. Retire at full age = 100% PIA. Early = less. Wait longer = more.'},
+{cat:'retirement',q:'If someone begins collecting Social Security retirement benefits at age 62, their benefit will be:',opts:['Increased because they have more years to collect','Temporarily reduced until full retirement age','Permanently reduced for the rest of their life','Equal to what they would receive at full retirement age'],a:2,h1:'PERMANENTLY reduced. Taking early benefits = smaller check FOREVER.',why:'Claiming Social Security at 62 = PERMANENT reduction of up to 30% from PIA. No going back to the full amount once you start early.',trick:'Early = LESS forever. Take at 62 = smaller paycheck for the REST of your life. No going back.'},
+{cat:'retirement',q:'A 401(k) plan is best described as:',opts:['A defined benefit pension plan guaranteed by the employer','An IRA available only to self-employed individuals','An employer-sponsored defined contribution retirement plan with pre-tax contributions','A government pension plan for federal employees'],a:2,h1:'401(k) = employer sponsored + employee contributes pre-tax + employer may match.',why:'401(k) = DEFINED CONTRIBUTION plan. Employees contribute pre-tax dollars. Many employers MATCH contributions. Grows tax-deferred. Taxed as ordinary income at withdrawal.',trick:'401(k) = your employer\'s retirement plan. Pre-tax in, match possible, taxes at withdrawal.'},
+{cat:'retirement',q:'The primary tax advantage of a Traditional IRA is:',opts:['Completely tax-free withdrawals at any age','Contributions may be tax-deductible in the year they are made','No required minimum distributions ever','Employer-matched contributions that are always tax-free'],a:1,h1:'Traditional IRA = deductible NOW, taxed LATER. Opposite of Roth.',why:'Traditional IRA contributions may be TAX DEDUCTIBLE (subject to income limits). Growth is tax-DEFERRED. Withdrawals in retirement are taxed as ordinary income.',trick:'Traditional = deduct NOW, tax LATER. Roth = tax NOW, free LATER.'},
+{cat:'retirement',q:'At what age must Required Minimum Distributions (RMDs) begin from a Traditional IRA?',opts:['Age 59½','Age 65','Age 70½','Age 73'],a:3,h1:'Age 73 now — SECURE 2.0 Act moved it from 70½ to 73.',why:'SECURE 2.0 Act (2022) moved RMD starting age to 73. RMDs require minimum withdrawals so the government can collect the tax. Fail to take RMDs? 25% penalty.',trick:'RMD = IRS wants their tax money. Start at 73. Miss it? 25% penalty.'},
+{cat:'retirement',q:'The primary purpose of a deferred compensation plan for executives is to:',opts:['Provide immediate health insurance benefits to executives','Defer receipt of earned income to a future date, usually retirement, for tax advantages','Guarantee a pension regardless of company performance','Create a life insurance policy that the executive controls'],a:1,h1:'Defer = DELAY. Earn now, collect later when in a lower tax bracket.',why:'Deferred compensation = executives DEFER receiving salary or bonus to FUTURE DATE — typically retirement when income and tax bracket will be lower.',trick:'Deferred comp = delay your paycheck to retirement. Less taxes = keep more.'},
+{cat:'retirement',q:'Vesting in a retirement plan refers to:',opts:['The moment an employee begins contributing to the plan','The process by which the employer\'s contributions become the employee\'s property over time','The plan being fully funded by the employer\'s investment returns','The employee retiring and beginning to receive benefits'],a:1,h1:'VESTING = the employer\'s contributions become YOURS over time.',why:'Vesting = when the EMPLOYER\'s contributions (including matches) become permanently owned by the EMPLOYEE. Your OWN contributions are always 100% vested immediately.',trick:'Vesting = when the boss\'s money becomes YOUR money. Your own contributions? Always yours.'},
+{cat:'retirement',q:'Which of the following is a defined benefit retirement plan?',opts:['401(k)','Traditional IRA','Pension plan','403(b)'],a:2,h1:'Pension = defined BENEFIT. Employer guarantees a specific monthly payment.',why:'Defined benefit plan (pension) = employer promises a SPECIFIC benefit at retirement based on years of service and salary. Employer bears all investment risk.',trick:'Defined BENEFIT = the BENEFIT is defined (promised). Employer guarantee = pension.'},
+{cat:'group',q:'In a noncontributory group insurance plan, what percentage of eligible employees must be covered?',opts:['25%','50%','75%','100%'],a:3,h1:'Employer pays 100% of premium = EVERYONE must enroll. No exceptions.',why:'Noncontributory: EMPLOYER pays ALL premiums. Employees pay nothing. Insurer requires 100% participation to prevent adverse selection.',trick:'Noncontributory = employer pays. 100% must join. Free insurance = everyone must take it.'},
+{cat:'group',q:'In a contributory group insurance plan, at least what percentage of eligible employees must participate?',opts:['100%','75%','50%','25%'],a:1,h1:'Employee pays part = 75% must join.',why:'Contributory: employees pay part of premium. Not everyone will choose to pay, but 75% participation is required to prevent adverse selection.',trick:'Contributory = employees CONTRIBUTE (pay). 75% must join.'},
+{cat:'group',q:'In a group life insurance plan, the insured employees receive:',opts:['Individual policies they own completely','A master policy held in their name','A certificate of coverage summarizing their benefits','Binding contracts with the insurer directly'],a:2,h1:'Certificate = your proof you are covered under the GROUP master policy.',why:'EMPLOYER receives ONE MASTER POLICY. Individual employees receive CERTIFICATES of coverage — summaries of their benefits.',trick:'Company gets the POLICY. You get a CERTIFICATE.'},
+{cat:'group',q:'Standard COBRA continuation coverage for a terminated employee lasts for:',opts:['6 months','12 months','18 months','36 months'],a:2,h1:'Job loss = 18 months of COBRA. Divorce or death = 36 months.',why:'COBRA allows terminated employees to continue group health coverage for up to 18 MONTHS by paying the FULL premium plus up to 2% admin fee.',trick:'COBRA: job loss = 18 months, life events (divorce/death) = 36 months.'},
+{cat:'group',q:'The minimum number of employees required for a group health insurance plan in Florida is:',opts:['1 employee','2 employees','5 employees','10 employees'],a:1,h1:'Florida minimum is just 2 employees.',why:'Florida allows group health insurance plans with as few as 2 EMPLOYEES. Even tiny businesses can access group coverage.',trick:'Florida minimum = 2. Just you and one employee qualifies.'},
+{cat:'group',q:'A MEWA (Multiple Employer Welfare Arrangement) is best described as:',opts:['A federal securities investment fund for employees','An arrangement that provides insurance benefits to employees of multiple unrelated employers','A state government welfare assistance program','A single-employer self-funded health plan'],a:1,h1:'MEWA = multiple employers pooling together to offer employee benefits.',why:'MEWA allows MULTIPLE unrelated employers to pool together to offer employee welfare benefits. Small businesses pool for better coverage at lower cost.',trick:'MEWA = Many Employers Working Together Affordably.'},
+{cat:'group',q:'The master policy in group insurance is issued to:',opts:['Each individual employee covered under the plan','The insurance agent who sold the coverage','The employer or group policyholder','The state insurance department for approval'],a:2,h1:'ONE master policy to the EMPLOYER. Employees get certificates.',why:'Single MASTER POLICY issued to the EMPLOYER. ONE document covers all eligible employees. Employer distributes CERTIFICATES to employees.',trick:'Master policy = employer holds it. One policy, many employees.'},
+{cat:'group',q:'The group life insurance conversion privilege allows a terminating employee to:',opts:['Keep the exact same group policy after leaving','Convert to an individual permanent policy within 31 days without evidence of insurability','Get their employer to pay premiums for 6 months after termination','Convert to a term policy only at standard rates'],a:1,h1:'31 days to convert to individual PERMANENT policy. NO medical exam needed.',why:'When an employee leaves and loses group coverage, they can convert to INDIVIDUAL PERMANENT policy within 31 DAYS — NO medical exam required.',trick:'31 days to convert. No doctor visit needed. Use it or lose it in 31 days.'},
+{cat:'group',q:'Group life insurance is typically written as:',opts:['Permanent whole life insurance','Variable life insurance','Annual renewable term (ART)','Universal life insurance'],a:2,h1:'Group life = annual renewable TERM. Cheap, temporary, renews each year.',why:'Group life insurance is almost always ANNUAL RENEWABLE TERM (ART). Cheapest form, renews annually matching the annual employee benefits cycle.',trick:'Group life = ART. Cheapest = what employers choose.'},
+{cat:'group',q:'COBRA stands for:',opts:['Consolidated Omnibus Budget Reconciliation Act','Combined Outpatient Benefit Rights Act','Continuing Optional Benefits and Retirement Act','Consumer Outreach and Benefits Reconciliation Act'],a:0,h1:'Consolidated Omnibus Budget Reconciliation Act.',why:'COBRA is a federal law (1985) requiring employers with 20+ employees to offer continuation of group health coverage when coverage would otherwise be lost.',trick:'COBRA = federal law letting you keep work health insurance after leaving.'},
+{cat:'group',q:'Under COBRA, who is responsible for paying the insurance premiums?',opts:['The former employer pays the full premium for 18 months','The former employee pays the full premium including the employer\'s share plus up to 2% admin fee','The government pays 50% and the former employee pays 50%','Premiums are split equally between former employer and employee'],a:1,h1:'You pay EVERYTHING under COBRA. Both your share AND what your boss used to pay.',why:'Under COBRA, FORMER EMPLOYEE pays 100% of full premium — both their share AND employer share — plus up to 2% administration fee. Very expensive.',trick:'COBRA = you pay everything. Boss used to pay half. Now YOU pay it all.'},
+{cat:'group',q:'HIPAA limits pre-existing condition exclusion periods in group health plans to a maximum of:',opts:['6 months','12 months','18 months','24 months'],a:1,h1:'HIPAA group plan pre-ex max = 12 months.',why:'HIPAA limits pre-existing condition exclusions in GROUP HEALTH PLANS to 12 months for timely enrollees, 18 months for late enrollees.',trick:'HIPAA group pre-ex = 12 months max. Medicare Supplement = 6 months max.'},
+{cat:'group',q:'The group insurance certificate given to each employee serves as:',opts:['The actual master insurance contract the employee owns','Evidence of coverage and a summary of the employee\'s benefits under the group plan','A legally binding policy that can be independently enforced','The official beneficiary designation form'],a:1,h1:'Certificate = PROOF you are covered. Summary of YOUR benefits.',why:'Certificate is NOT the master policy — it is a SUMMARY of the employee\'s participation: benefit amounts, covered services, exclusions, how to file claims.',trick:'Certificate = your membership card. Company has the full contract. You have the summary.'},
+{cat:'group',q:'Which of the following is typically NOT eligible to enroll in a group health insurance plan?',opts:['Full-time employees working 40 hours per week','Part-time employees working at least 30 hours per week','Company retirees who previously worked full-time','Temporary or contract employees'],a:3,h1:'Temporary workers = NOT eligible.',why:'Group health eligibility usually requires permanent employment. TEMPORARY employees (contract, seasonal, temp agency workers) are generally EXCLUDED.',trick:'Temp = temporary = not eligible for permanent benefits.'},
+{cat:'group',q:'The main purpose of minimum participation requirements in group insurance is to:',opts:['Reduce the administrative costs of managing many small policies','Prevent adverse selection by ensuring a broad risk pool is insured','Maximize insurer profits by requiring large groups','Ensure the employer pays as little as possible for coverage'],a:1,h1:'Participation requirements PREVENT adverse selection. Healthy people must join too.',why:'Without minimum participation, only SICK people would enroll, driving up costs. Requiring 75% or 100% ensures healthy people are in the pool — spreading risk.',trick:'Participation requirements = force healthy people in. Without them, only sick people enroll and rates explode.'}
+];
+
+const TOPICS=[
+  {id:'life',name:'Life Insurance',icon:'💼',color:'#4a9eff',bg:'rgba(74,158,255,.18)'},
+  {id:'health',name:'Health Insurance',icon:'🏥',color:'#2ecc71',bg:'rgba(46,204,113,.18)'},
+  {id:'medicare',name:'Medicare',icon:'👴',color:'#ec4899',bg:'rgba(236,72,153,.18)'},
+  {id:'disability',name:'Disability',icon:'🦽',color:'#a855f7',bg:'rgba(168,85,247,.18)'},
+  {id:'ltc',name:'Long-Term Care',icon:'🏠',color:'#1abc9c',bg:'rgba(26,188,156,.18)'},
+  {id:'annuities',name:'Annuities',icon:'📈',color:'#f1c40f',bg:'rgba(241,196,15,.18)'},
+  {id:'regulation',name:'FL Regulation',icon:'⚖️',color:'#e74c3c',bg:'rgba(231,76,60,.18)'},
+  {id:'unfair',name:'Unfair Practices',icon:'🚫',color:'#f97316',bg:'rgba(249,115,22,.18)'},
+  {id:'underwriting',name:'Underwriting',icon:'🔍',color:'#3498db',bg:'rgba(52,152,219,.18)'},
+  {id:'retirement',name:'Retirement Plans',icon:'💰',color:'#27ae60',bg:'rgba(39,174,96,.18)'},
+  {id:'group',name:'Group Insurance',icon:'👥',color:'#8e44ad',bg:'rgba(142,68,173,.18)'},
+];
+const LEVELS=[
+  {name:'Rookie Agent',next:200,color:'#4a9eff'},
+  {name:'Junior Agent',next:500,color:'#2ecc71'},
+  {name:'Field Agent',next:1000,color:'#1abc9c'},
+  {name:'Senior Agent',next:2000,color:'#9b59b6'},
+  {name:'Specialist',next:3500,color:'#f97316'},
+  {name:'Expert Agent',next:5500,color:'#e74c3c'},
+  {name:'Senior Expert',next:8000,color:'#ec4899'},
+  {name:'Licensed Master',next:99999,color:'#f1c40f'},
+];
+const ACHS=[
+  {id:'first',name:'First Blood',desc:'Answer your first question correctly',icon:'⭐',fn:g=>g.tc>=1},
+  {id:'s5',name:'On Fire',desc:'Get a 5-question streak',icon:'🔥',fn:g=>g.bs>=5},
+  {id:'s10',name:'Inferno',desc:'Get a 10-question streak',icon:'🌋',fn:g=>g.bs>=10},
+  {id:'s20',name:'Unstoppable',desc:'Get a 20-question streak',icon:'⚡',fn:g=>g.bs>=20},
+  {id:'x100',name:'Century',desc:'Earn 100 total XP',icon:'💯',fn:g=>g.xp>=100},
+  {id:'x500',name:'High Scorer',desc:'Earn 500 total XP',icon:'🎓',fn:g=>g.xp>=500},
+  {id:'x1k',name:'Expert Agent',desc:'Earn 1,000 total XP',icon:'🏆',fn:g=>g.xp>=1000},
+  {id:'x5k',name:'Master Agent',desc:'Earn 5,000 total XP',icon:'👑',fn:g=>g.xp>=5000},
+  {id:'perf',name:'Perfect Mission',desc:'Score 100% on any topic round',icon:'💎',fn:g=>g.perf},
+  {id:'lm',name:'Life Master',desc:'Complete Life Insurance with 80%+',icon:'💼',fn:g=>(g.tb.life||0)>=80},
+  {id:'hm',name:'Health Hero',desc:'Complete Health Insurance with 80%+',icon:'🏥',fn:g=>(g.tb.health||0)>=80},
+  {id:'mm',name:'Medicare Pro',desc:'Complete Medicare with 80%+',icon:'👴',fn:g=>(g.tb.medicare||0)>=80},
+  {id:'sp',name:'Speed Demon',desc:'Answer correctly in under 5 seconds',icon:'⚡',fn:g=>g.fast},
+  {id:'nh',name:'No Help Needed',desc:'Complete a round without any hints',icon:'🧠',fn:g=>g.nohint},
+  {id:'hd',name:'Elite Agent',desc:'Complete Hard mode with 80%+ accuracy',icon:'💀',fn:g=>g.hardwin},
+  {id:'cb',name:'Comeback Kid',desc:'Win a round after losing 2 lives',icon:'💪',fn:g=>g.comeback},
+  {id:'gr',name:'The Grinder',desc:'Answer 50 total questions',icon:'⚙️',fn:g=>g.ta>=50},
+  {id:'gr2',name:'Centurion',desc:'Answer 100 total questions',icon:'🎖️',fn:g=>g.ta>=100},
+  {id:'at',name:'Renaissance',desc:'Play every topic at least once',icon:'🌟',fn:g=>Object.keys(g.tp||{}).length>=11},
+  {id:'rm',name:'Regulation Ace',desc:'Complete FL Regulation with 80%+',icon:'⚖️',fn:g=>(g.tb.regulation||0)>=80},
+  {id:'um',name:'Ethics Expert',desc:'Complete Unfair Practices with 80%+',icon:'🚫',fn:g=>(g.tb.unfair||0)>=80},
+  {id:'easy3',name:'Easy Rider',desc:'Complete 3 rounds on Easy difficulty',icon:'😊',fn:g=>(g.easyrounds||0)>=3},
+  {id:'allpass',name:'Agent Licensed!',desc:'Beat every topic with 70%+ accuracy',icon:'🛸',fn:g=>TOPICS.every(t=>(g.tb[t.id]||0)>=70)},
+];
+
+// ── STATE ──
+let G={xp:0,tc:0,ta:0,bs:0,perf:false,fast:false,nohint:false,comeback:false,hardwin:false,easyrounds:0,tb:{},tp:{},achs:[]};
+let CUR_TOPIC=null,CUR_DIFF=null,SES={};
+const DC={easy:{lives:999,timer:0,hints:true,xpm:1,label:'Cadet — Easy',cls:'easy'},
+           med:{lives:5,timer:45,hints:true,xpm:1.5,label:'Agent — Medium',cls:'med'},
+           hard:{lives:3,timer:30,hints:false,xpm:2,label:'Elite — Hard',cls:'hard'}};
+function loadG(){try{const d=localStorage.getItem('flig6');if(d)G=Object.assign(G,JSON.parse(d));}catch(e){}}
+function saveG(){try{localStorage.setItem('flig6',JSON.stringify(G));}catch(e){}}
+loadG();
+
+// ── SOUND ──
+let AC=null;
+function getAC(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,tp,v,d,dl){try{const c=getAC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=tp;o.frequency.value=f;const t=c.currentTime+(dl||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const SFX={
+  correct(){tone(523,'sine',.3,.12);tone(659,'sine',.3,.12,.13);tone(784,'sine',.3,.2,.26);},
+  wrong(){tone(200,'sawtooth',.2,.15);tone(150,'sawtooth',.2,.2,.16);},
+  click(){tone(800,'sine',.15,.06);},
+  urgent(){tone(440,'square',.12,.08);},
+  levelup(){[523,659,784,1047].forEach((f,i)=>tone(f,'sine',.3,.15,i*.13));},
+  achieve(){[784,880,988,1047,1175].forEach((f,i)=>tone(f,'sine',.25,.12,i*.1));},
+  timeout(){tone(300,'sawtooth',.2,.4);},
+  start(){tone(440,'sine',.2,.1);tone(550,'sine',.2,.1,.11);tone(660,'sine',.2,.15,.22);}
+};
+
+// ── STARS ──
+(function(){const s=document.getElementById('stars');for(let i=0;i<70;i++){const d=document.createElement('div');d.className='star';const sz=Math.random()*2.5+.5;d.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s`;s.appendChild(d);}})();
+
+// ── NAV ──
+function show(id){
+  SFX.click();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+  if(id==='pg-home')renderHome();
+  if(id==='pg-achs')renderAchs();
+}
+
+// ── LEVEL UTIL ──
+function getLevel(){
+  let lv=0;
+  for(let i=0;i<LEVELS.length-1;i++){if(G.xp>=LEVELS[i].next)lv=i+1;}
+  const cur=LEVELS[lv],prev=lv>0?LEVELS[lv-1].next:0;
+  const pct=Math.min(100,Math.round((G.xp-prev)/(cur.next-prev)*100));
+  return{name:cur.name,color:cur.color,num:lv+1,pct,cur:G.xp-prev,range:cur.next-prev};
+}
+
+// ── HOME ──
+function renderHome(){
+  document.getElementById('h-xp').textContent=G.xp;
+  document.getElementById('h-str').textContent=G.bs;
+  document.getElementById('h-ach').textContent=G.achs.length;
+  const lv=getLevel();
+  document.getElementById('lv-name').textContent=lv.name;
+  document.getElementById('lv-chip').textContent='Lv '+lv.num;
+  document.getElementById('lv-chip').style.background=lv.color+'33';
+  document.getElementById('lv-chip').style.color=lv.color;
+  document.getElementById('lv-fill').style.width=lv.pct+'%';
+  document.getElementById('lv-fill').style.background='linear-gradient(90deg,'+lv.color+','+lv.color+'88)';
+  document.getElementById('lv-sub').textContent=lv.cur+' / '+lv.range+' XP to next rank';
+  const tl=document.getElementById('topic-list');
+  tl.innerHTML=TOPICS.map(t=>{
+    const qs=Q.filter(q=>q.cat===t.id);
+    const best=G.tb[t.id]||0;
+    const done=Math.min(G.tp[t.id]||0,qs.length);
+    const pct=Math.round(done/qs.length*100);
+    const badge=best>=90?`<span class="t-badge" style="background:rgba(241,196,15,.2);color:#f1c40f">${best}%</span>`:best>=70?`<span class="t-badge" style="background:rgba(46,204,113,.2);color:#2ecc71">${best}%</span>`:best>0?`<span class="t-badge" style="background:rgba(255,255,255,.08);color:var(--t2)">${best}%</span>`:'';
+    return`<div class="topic-card" onclick="pickDiff('${t.id}')">
+      <div class="t-ico" style="background:${t.bg};color:${t.color}">${t.icon}</div>
+      <div class="t-info">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="t-name">${t.name}</div>${badge}</div>
+        <div class="t-cnt">${qs.length} questions</div>
+        <div class="t-progress"><div class="t-bar"><div class="t-fill" style="width:${pct}%;background:${t.color}"></div></div><div class="t-pct">${pct}%</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── DIFF PICKER ──
+function pickDiff(id){
+  SFX.click();
+  CUR_TOPIC=id==='mixed'?{id:'mixed',name:'Mixed Mission',icon:'⚡',color:'#4a9eff'}:TOPICS.find(t=>t.id===id);
+  document.getElementById('diff-tag').innerHTML=`<span style="font-size:20px">${CUR_TOPIC.icon}</span> <span>${CUR_TOPIC.name}</span>`;
+  show('pg-diff');
+}
+
+// ── BEGIN GAME ──
+function shuf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=0|Math.random()*(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;}
+function beginGame(diff){
+  SFX.start();
+  CUR_DIFF=diff;
+  const cfg=DC[diff];
+  const pool=CUR_TOPIC.id==='mixed'?shuf(Q).slice(0,20):shuf(Q.filter(q=>q.cat===CUR_TOPIC.id));
+  SES={qs:pool.map(q=>({...q,_sh:null})),idx:0,score:0,correct:0,streak:0,maxS:0,lives:cfg.lives,usedHint:false,noHintRd:true,lostLives:0,ts:0};
+  G.tp[CUR_TOPIC.id]=G.tp[CUR_TOPIC.id]||0;
+  document.getElementById('g-topic-lbl').textContent=CUR_TOPIC.icon+' '+CUR_TOPIC.name;
+  const pill=document.getElementById('g-diff-pill');
+  pill.textContent=cfg.label;pill.className='d-pill '+cfg.cls;
+  show('pg-game');
+  renderQ();
+}
+
+// ── SHUFFLE OPTS ──
+function shufOpts(q){
+  const o=q.opts.map((t,i)=>({t,c:i===q.a}));
+  for(let i=o.length-1;i>0;i--){const j=0|Math.random()*(i+1);[o[i],o[j]]=[o[j],o[i]];}
+  return o;
+}
+
+// ── RENDER Q ──
+function renderQ(){
+  if(SES.idx>=SES.qs.length||SES.lives<=0){endGame();return;}
+  const q=SES.qs[SES.idx];
+  const cfg=DC[SES.diff];
+  if(!q._sh)q._sh=shufOpts(q);
+  document.getElementById('g-qnum').textContent='Question '+(SES.idx+1)+' of '+SES.qs.length;
+  document.getElementById('g-qtxt').textContent=q.q;
+  document.getElementById('g-answers').innerHTML=q._sh.map((o,i)=>`<button class="ans-btn" onclick="pickAns(${i})">${o.t}</button>`).join('');
+  document.getElementById('g-result').className='result-panel';
+  document.getElementById('g-result').innerHTML='';
+  document.getElementById('g-next').className='next-btn';
+  document.getElementById('g-hint-box').className='hint-box';
+  document.getElementById('g-hint-box').textContent='';
+  SES.usedHint=false;
+  buildHints(cfg);renderLives();updateHUD();
+  SES.ts=Date.now();
+  if(cfg.timer>0)startTimer(cfg.timer);
+  else{const el=document.getElementById('g-timer');el.textContent='—';el.className='g-hval';el.style.color='var(--teal)';}
+}
+function buildHints(cfg){
+  const ha=document.getElementById('g-hints-area');
+  if(!cfg.hints){ha.innerHTML='<div class="no-hint-msg">🚫 No hints in Hard mode — Elite only!</div>';return;}
+  ha.innerHTML='<div class="hints-row"><button class="h-btn" id="hb1" onclick="doHint(1)">💡 Hint</button><button class="h-btn" id="hb2" onclick="doHint(2)">🔍 Eliminate 2</button><button class="h-btn" id="hb3" onclick="doHint(3)">⏭ Skip</button></div>';
+}
+
+// ── TIMER ──
+let TI=null;
+function startTimer(s){
+  clearInterval(TI);
+  let t=s;
+  const el=document.getElementById('g-timer');
+  el.textContent=t;el.className='g-hval';el.style.color='var(--teal)';
+  TI=setInterval(()=>{
+    t--;el.textContent=t;
+    if(t<=10){el.className='g-hval timer-urg';SFX.urgent();}
+    if(t<=0){clearInterval(TI);timeOut();}
+  },1000);
+}
+function timeOut(){
+  SFX.timeout();
+  const q=SES.qs[SES.idx];
+  document.querySelectorAll('.ans-btn').forEach((b,i)=>{b.classList.add('locked');if(q._sh[i].c)b.classList.add('showRight');});
+  SES.streak=0;SES.lives=Math.max(0,SES.lives-1);SES.lostLives++;
+  renderLives();updateHUD();
+  const rb=document.getElementById('g-result');
+  rb.className='result-panel no';
+  rb.innerHTML='<div class="rp-status">⏰ Time's up!</div><div class="rp-lbl">Correct Answer</div><div class="rp-why">'+q._sh.find(o=>o.c).t+'</div>';
+  document.getElementById('g-next').className='next-btn on';
+  if(SES.lives<=0)setTimeout(endGame,1400);
+}
+
+// ── PICK ANSWER ──
+function pickAns(idx){
+  clearInterval(TI);
+  const q=SES.qs[SES.idx];
+  const sel=q._sh[idx];
+  const btns=document.querySelectorAll('.ans-btn');
+  btns.forEach(b=>b.classList.add('locked'));
+  const elapsed=(Date.now()-SES.ts)/1000;
+  const cfg=DC[SES.diff];
+  let xp=10*cfg.xpm|0;
+  if(elapsed<5){xp=25*cfg.xpm|0;G.fast=true;}
+  else if(elapsed<10)xp=20*cfg.xpm|0;
+  else if(elapsed<20)xp=15*cfg.xpm|0;
+  if(SES.usedHint)xp=Math.max(3,xp*.6|0);
+  if(sel.c){
+    btns[idx].classList.add('correct');
+    SES.correct++;SES.streak++;
+    if(SES.streak>SES.maxS)SES.maxS=SES.streak;
+    const bonus=SES.streak>=5?(xp*.5|0):0;
+    SES.score+=xp+bonus;
+    if(SES.lostLives>=2)G.comeback=true;
+    if(SES.noHintRd&&!SES.usedHint)G.nohint=true;
+    SFX.correct();
+    showXP('+'+(xp+bonus)+' XP');
+    document.getElementById('g-result').className='result-panel ok';
+    document.getElementById('g-result').innerHTML=buildResult(q,true,xp+bonus,bonus);
+  }else{
+    btns[idx].classList.add('wrong');
+    q._sh.forEach((o,i)=>{if(o.c)btns[i].classList.add('showRight');});
+    SES.streak=0;SES.lives=Math.max(0,SES.lives-1);SES.lostLives++;
+    SFX.wrong();
+    document.getElementById('g-result').className='result-panel no';
+    document.getElementById('g-result').innerHTML=buildResult(q,false,0,0);
+  }
+  renderLives();updateHUD();
+  document.getElementById('g-next').className='next-btn on';
+  if(SES.lives<=0)setTimeout(endGame,1400);
+}
+function buildResult(q,ok,xp,bonus){
+  const kw=q.keys?q.keys.map(k=>`<span class="kw">${k}</span>`).join(''):'';
+  const status=ok?'✓ Correct! +'+xp+' XP'+(bonus?' 🔥 Streak bonus!':''):'✗ Wrong — study this one!';
+  if(SES.diff==='hard')return`<div class="rp-status">${status}</div><div class="rp-lbl">Explanation</div><div class="rp-why">${q.why}</div>`;
+  return`<div class="rp-status">${status}</div><div class="rp-lbl">Why This Answer</div><div class="rp-why">${q.why}</div>${kw?'<div class="rp-lbl" style="margin-top:4px">Keywords</div><div class="kw-wrap">'+kw+'</div>':''}${q.trick?'<div class="rp-trick">🧠 Memory Trick: '+q.trick+'</div>':''}`;
+}
+function showXP(txt){
+  const el=document.createElement('div');
+  el.className='xp-pop';el.textContent=txt;el.style.left='50%';el.style.top='35%';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1400);
+}
+function renderLives(){
+  const cfg=DC[SES.diff];const row=document.getElementById('g-lives-row');
+  if(cfg.lives>=999){row.innerHTML='<span style="font-size:13px;font-weight:800;color:var(--green)">♾️ Unlimited</span>';return;}
+  row.innerHTML='';
+  for(let i=0;i<cfg.lives;i++){const s=document.createElement('span');s.className='heart'+(i>=SES.lives?' gone':'');s.textContent='❤️';row.appendChild(s);}
+}
+function updateHUD(){
+  document.getElementById('g-score').textContent=SES.score;
+  document.getElementById('g-streak').textContent=SES.streak+(SES.streak>=3?' 🔥':'');
+}
+function doHint(type){
+  const q=SES.qs[SES.idx];SES.usedHint=true;SES.noHintRd=false;SFX.click();
+  const hb=document.getElementById('g-hint-box');
+  if(type===1){hb.textContent='💡 '+q.h1;hb.className='hint-box on';document.getElementById('hb1').disabled=true;}
+  else if(type===2){
+    const btns=document.querySelectorAll('.ans-btn');let el=0;
+    for(let i=0;i<q._sh.length&&el<2;i++){if(!q._sh[i].c&&!btns[i].classList.contains('locked')){btns[i].style.opacity='0.15';btns[i].style.textDecoration='line-through';btns[i].classList.add('locked');el++;}}
+    document.getElementById('hb2').disabled=true;hb.textContent='🔍 Two wrong answers eliminated!';hb.className='hint-box on';
+  }else{clearInterval(TI);document.getElementById('hb3').disabled=true;SES.idx++;SES.usedHint=false;renderQ();}
+}
+function nextQ(){SES.idx++;renderQ();}
+
+// ── END GAME ──
+function endGame(){
+  clearInterval(TI);
+  const tot=SES.qs.length,cor=SES.correct;
+  const acc=tot>0?(cor/tot*100|0):0;
+  G.xp+=SES.score;G.tc+=cor;G.ta+=tot;
+  if(SES.maxS>G.bs)G.bs=SES.maxS;
+  if(acc===100&&tot>=5)G.perf=true;
+  if(acc>=(G.tb[CUR_TOPIC.id]||0))G.tb[CUR_TOPIC.id]=acc;
+  G.tp[CUR_TOPIC.id]=(G.tp[CUR_TOPIC.id]||0)+cor;
+  if(SES.diff==='hard'&&acc>=80)G.hardwin=true;
+  if(SES.diff==='easy')G.easyrounds=(G.easyrounds||0)+1;
+  const newA=[];
+  ACHS.forEach(a=>{if(!G.achs.includes(a.id)&&a.fn(G)){G.achs.push(a.id);newA.push(a);}});
+  saveG();
+  let grade,icon,msg;
+  if(acc>=90){grade='A+';icon='🚀';msg='Mission Complete — You are exam ready!';}
+  else if(acc>=80){grade='A';icon='🎉';msg='Outstanding work, Agent!';}
+  else if(acc>=70){grade='B';icon='👍';msg='Good job! Keep drilling those weak spots!';}
+  else if(acc>=60){grade='C';icon='📚';msg='Review those tough areas and try again!';}
+  else{grade='F';icon='💪';msg='Do not give up — every agent fails at first!';}
+  document.getElementById('r-ico').textContent=icon;
+  const rg=document.getElementById('r-grade');rg.textContent=grade;rg.style.color=acc>=80?'#2ecc71':acc>=60?'#f1c40f':'#e74c3c';
+  document.getElementById('r-msg').textContent=msg;
+  document.getElementById('r-xp').textContent=SES.score;
+  document.getElementById('r-cor').textContent=cor+'/'+tot;
+  document.getElementById('r-str').textContent=SES.maxS;
+  document.getElementById('r-acc').textContent=acc+'%';
+  const na=document.getElementById('r-new-achs');
+  if(newA.length>0){
+    na.style.display='block';
+    document.getElementById('r-achs-list').innerHTML=newA.map(a=>`<div class="ach-row"><div class="ach-ico">${a.icon}</div><div><div class="ach-nm">${a.name}</div><div class="ach-dc">${a.desc}</div></div></div>`).join('');
+    SFX.achieve();launchConfetti();
+  }else na.style.display='none';
+  show('pg-results');
+  if(acc>=90)SFX.levelup();
+}
+function launchConfetti(){
+  const cols=['#4a9eff','#2ecc71','#f1c40f','#e74c3c','#a855f7','#ec4899'];
+  for(let i=0;i<50;i++){const d=document.createElement('div');d.className='confetti';d.style.cssText=`left:${Math.random()*100}%;background:${cols[Math.random()*cols.length|0]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;width:${6+Math.random()*8|0}px;height:${6+Math.random()*8|0}px;border-radius:${Math.random()>.5?'50%':'2px'}`;document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}
+}
+function replayGame(){if(CUR_TOPIC&&CUR_DIFF)beginGame(CUR_DIFF);}
+function askQuit(){clearInterval(TI);document.getElementById('quit-modal').className='modal-bg on';}
+function closeQuit(){document.getElementById('quit-modal').className='modal-bg';}
+function doQuit(){clearInterval(TI);document.getElementById('quit-modal').className='modal-bg';show('pg-home');}
+function renderAchs(){
+  document.getElementById('achs-list').innerHTML=ACHS.map(a=>{
+    const u=G.achs.includes(a.id);
+    return`<div class="ach-card ${u?'got':'nope'}"><div class="ach-big">${a.icon}</div><div><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div><div class="ach-status" style="color:${u?'#f1c40f':'var(--t3)'}">${u?'✓ Unlocked':'🔒 Locked'}</div></div></div>`;
+  }).join('');
+}
+renderHome();
+</script>
+</body>
+</html>
